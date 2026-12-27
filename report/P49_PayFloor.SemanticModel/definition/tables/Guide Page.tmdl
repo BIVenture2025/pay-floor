@@ -1,0 +1,51 @@
+/// What each page answers.
+table 'Guide Page'
+	lineageTag: 06fef8c1-6dfa-52fc-8449-64029344c90e
+
+	column Order
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc3e663f-3f2b-5789-9446-5242aa1bc4c2
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Page
+		dataType: string
+		lineageTag: 84e350f4-d77b-5e71-b0d9-649af5b2fa90
+		summarizeBy: none
+		sourceColumn: Page
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Question
+		dataType: string
+		lineageTag: e9b71e68-3b99-5f67-91e3-350478bd1fbc
+		summarizeBy: none
+		sourceColumn: Question
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'How to use it'
+		dataType: string
+		lineageTag: 82b81ca5-1d46-5a59-ae7f-cf388460f39e
+		summarizeBy: none
+		sourceColumn: How to use it
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Guide Page' = m
+		mode: import
+		source =
+				let
+				    Rows = {{1,"Bill","What does the new floor cost a year?","Set the floor, the share of the pay gap to keep and the pay limit. Every figure is recalculated."},{2,"People","Who gets a rise, and who ends up on the same pay?","Pick a department on the left. Compare the pay bands today and after."},{3,"Last time","What happened to real pay after the last minimum wage rise?","Compare the two bars at each pay level. Read from official data at every refresh."},{4,"Choices","Which of three answers fits the budget?","Compare cost, people and the step between operator and senior operator."}},
+				    Result = #table(type table [Order = Int64.Type, Page = text, Question = text, #"How to use it" = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

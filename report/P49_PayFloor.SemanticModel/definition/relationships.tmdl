@@ -1,0 +1,8 @@
+relationship f7f59b07-a24a-56e6-a1bb-c181927944ff
+	fromColumn: Worker.'Worker Type'
+	toColumn: Rate.'Worker Type'
+
+relationship ee8383ef-89fc-5e18-be21-5a31a29c5be4
+	fromColumn: 'Wage Level'.Level
+	toColumn: 'Pay Level'.Level
+

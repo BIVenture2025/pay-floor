@@ -1,0 +1,24 @@
+/// Monthly basic pay at which the kept gap has faded out. Set by a slider.
+table 'Pay Limit'
+	lineageTag: 7ed97dde-83a8-584f-997f-a3ef50169de1
+
+	column 'Pay Limit'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2b807b88-7cc5-5800-af83-cd41626ea433
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pay Limit' = calculated
+		mode: import
+		source = GENERATESERIES ( 2200, 4000, 100 )
+
+	annotation PBI_Id = cf8184319b545072a16ae7a0a3842378
+

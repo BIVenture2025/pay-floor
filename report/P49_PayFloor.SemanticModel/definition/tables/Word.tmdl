@@ -1,0 +1,43 @@
+/// Terms used in the report.
+table Word
+	lineageTag: 5423650c-29a0-5048-935c-eeb9be2925d0
+
+	column Order
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 530d464c-eefc-5369-8065-f273ccc4e725
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Term
+		dataType: string
+		lineageTag: 117ae7d5-4f54-5625-a150-e9878fdae5c8
+		summarizeBy: none
+		sourceColumn: Term
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meaning
+		dataType: string
+		lineageTag: cefbe73e-1bd7-5a3f-be4a-97cdc209e6c7
+		summarizeBy: none
+		sourceColumn: Meaning
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Word = m
+		mode: import
+		source =
+				let
+				    Rows = {{1,"Floor","The minimum monthly basic pay. Allowances and overtime do not count towards it"},{2,"Pay gap","What people above the floor earn more than people on it"},{3,"Kept gap","The part of the rise that people above the floor also get. It fades out at the pay limit"},{4,"Pay limit","Basic pay at which the kept gap has faded to nothing"},{5,"Contributions","The employer's share of EPF, SOCSO, EIS and the HRD levy"},{6,"Middle pay","Half of the people earn more, half earn less"},{7,"Pay level","At the 20% level, 20% of employees earn less and 80% earn more"}},
+				    Result = #table(type table [Order = Int64.Type, Term = text, Meaning = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

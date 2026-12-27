@@ -1,0 +1,1201 @@
+Worker,Department,Job,Job Order,Worker Type,Basic Pay,Fixed Allowance,Overtime Hours
+1,Assembly,Operator,1,Foreign,1840,80,35
+2,Machining,Senior operator,2,Malaysian,2400,170,10
+3,Office,Clerk,5,Malaysian,2640,130,1
+4,Assembly,Supervisor,6,Malaysian,4390,320,0
+5,Machining,Senior operator,2,Malaysian,1940,200,12
+6,Assembly,Operator,1,Foreign,1700,120,47
+7,Assembly,Operator,1,Malaysian,1730,140,42
+8,Packing,Senior operator,2,Malaysian,2120,200,29
+9,Packing,Operator,1,Malaysian,1760,160,18
+10,Assembly,Operator,1,Foreign,1850,120,49
+11,Assembly,Operator,1,Foreign,1830,90,26
+12,Packing,Operator,1,Malaysian,1700,90,31
+13,Machining,Operator,1,Malaysian,2120,140,34
+14,Assembly,Operator,1,Malaysian,1720,100,43
+15,Assembly,Operator,1,Malaysian,1870,120,27
+16,Machining,Senior operator,2,Malaysian,2200,170,34
+17,Assembly,Operator,1,Malaysian,1820,120,33
+18,Machining,Operator,1,Malaysian,1830,130,34
+19,Assembly,Operator,1,Malaysian,1700,120,20
+20,Packing,Operator,1,Foreign,1840,100,43
+21,Packing,Operator,1,Malaysian,1910,160,39
+22,Assembly,Operator,1,Foreign,1700,110,23
+23,Warehouse,Senior operator,2,Malaysian,2440,200,31
+24,Assembly,Operator,1,Malaysian,1830,170,27
+25,Assembly,Operator,1,Foreign,1710,190,27
+26,Quality,Technician,4,Malaysian,2320,280,24
+27,Warehouse,Operator,1,Malaysian,1840,150,27
+28,Maintenance,Technician,4,Malaysian,2910,210,17
+29,Assembly,Senior operator,2,Malaysian,2210,150,15
+30,Machining,Operator,1,Malaysian,1930,180,12
+31,Packing,Operator,1,Foreign,1840,150,49
+32,Machining,Senior operator,2,Malaysian,2220,120,36
+33,Maintenance,Technician,4,Malaysian,3300,280,25
+34,Assembly,Operator,1,Malaysian,2070,190,12
+35,Packing,Operator,1,Malaysian,2050,100,35
+36,Assembly,Operator,1,Malaysian,2040,150,28
+37,Maintenance,Technician,4,Malaysian,2240,260,23
+38,Assembly,Operator,1,Malaysian,2120,150,28
+39,Quality,Technician,4,Malaysian,2380,320,20
+40,Warehouse,Clerk,5,Malaysian,2140,130,0
+41,Packing,Supervisor,6,Malaysian,4330,420,9
+42,Assembly,Senior operator,2,Malaysian,2120,240,26
+43,Quality,Manager,8,Malaysian,13040,1170,0
+44,Machining,Senior operator,2,Malaysian,2080,180,25
+45,Packing,Operator,1,Malaysian,1700,190,39
+46,Office,Clerk,5,Malaysian,2190,200,5
+47,Assembly,Supervisor,6,Malaysian,4150,250,9
+48,Office,Clerk,5,Malaysian,2980,130,1
+49,Assembly,Operator,1,Foreign,1700,90,22
+50,Packing,Operator,1,Foreign,1700,100,20
+51,Office,Clerk,5,Malaysian,3240,190,0
+52,Assembly,Operator,1,Foreign,1720,80,28
+53,Assembly,Operator,1,Malaysian,1890,80,27
+54,Assembly,Operator,1,Foreign,1700,180,41
+55,Packing,Line leader,3,Malaysian,2640,200,21
+56,Assembly,Operator,1,Malaysian,1780,110,29
+57,Packing,Operator,1,Malaysian,1750,160,40
+58,Assembly,Operator,1,Malaysian,1740,100,21
+59,Machining,Operator,1,Foreign,1750,130,44
+60,Assembly,Senior operator,2,Malaysian,2450,110,22
+61,Packing,Operator,1,Malaysian,1720,140,20
+62,Office,Clerk,5,Malaysian,2820,130,1
+63,Machining,Operator,1,Malaysian,1710,120,24
+64,Maintenance,Technician,4,Malaysian,3080,270,24
+65,Maintenance,Engineer or executive,7,Malaysian,5440,480,0
+66,Office,Clerk,5,Malaysian,2280,150,2
+67,Warehouse,Operator,1,Malaysian,1760,150,31
+68,Packing,Line leader,3,Malaysian,2770,260,24
+69,Warehouse,Operator,1,Foreign,1730,170,38
+70,Assembly,Operator,1,Foreign,1810,180,35
+71,Assembly,Operator,1,Foreign,1710,120,35
+72,Assembly,Operator,1,Foreign,1740,160,34
+73,Quality,Technician,4,Malaysian,2870,280,23
+74,Office,Clerk,5,Malaysian,2050,120,0
+75,Packing,Operator,1,Malaysian,1700,100,19
+76,Quality,Manager,8,Malaysian,11020,840,0
+77,Warehouse,Operator,1,Malaysian,1740,100,16
+78,Packing,Operator,1,Malaysian,2010,130,12
+79,Office,Clerk,5,Malaysian,2690,130,3
+80,Assembly,Operator,1,Foreign,1720,190,21
+81,Packing,Senior operator,2,Malaysian,1930,200,17
+82,Packing,Operator,1,Malaysian,1790,160,27
+83,Assembly,Operator,1,Foreign,1740,100,27
+84,Assembly,Operator,1,Foreign,1700,110,38
+85,Assembly,Operator,1,Malaysian,2020,110,28
+86,Quality,Technician,4,Malaysian,2610,310,15
+87,Office,Engineer or executive,7,Malaysian,6190,590,0
+88,Assembly,Operator,1,Malaysian,1820,200,31
+89,Assembly,Operator,1,Malaysian,1700,120,30
+90,Office,Clerk,5,Malaysian,2350,160,1
+91,Packing,Operator,1,Malaysian,1720,190,35
+92,Packing,Operator,1,Foreign,1800,150,29
+93,Office,Clerk,5,Malaysian,3400,200,4
+94,Maintenance,Technician,4,Malaysian,2570,320,14
+95,Assembly,Operator,1,Foreign,1720,170,36
+96,Maintenance,Engineer or executive,7,Malaysian,5110,510,0
+97,Office,Clerk,5,Malaysian,3090,170,3
+98,Packing,Operator,1,Malaysian,1700,180,27
+99,Packing,Senior operator,2,Malaysian,1910,150,21
+100,Machining,Operator,1,Malaysian,1800,160,28
+101,Assembly,Senior operator,2,Malaysian,2160,210,33
+102,Machining,Senior operator,2,Malaysian,2030,180,31
+103,Maintenance,Technician,4,Malaysian,3060,340,12
+104,Office,Clerk,5,Malaysian,2070,140,3
+105,Assembly,Operator,1,Foreign,1700,180,52
+106,Maintenance,Technician,4,Malaysian,2640,200,9
+107,Office,Clerk,5,Malaysian,2140,140,5
+108,Packing,Operator,1,Foreign,1700,150,24
+109,Machining,Line leader,3,Malaysian,2680,190,11
+110,Assembly,Operator,1,Malaysian,2070,100,12
+111,Assembly,Senior operator,2,Malaysian,2410,170,29
+112,Packing,Operator,1,Malaysian,1790,90,38
+113,Office,Engineer or executive,7,Malaysian,5460,400,0
+114,Office,Engineer or executive,7,Malaysian,5480,520,0
+115,Packing,Supervisor,6,Malaysian,3960,350,4
+116,Assembly,Operator,1,Malaysian,2110,110,29
+117,Office,Manager,8,Malaysian,9710,610,0
+118,Packing,Operator,1,Malaysian,1890,180,35
+119,Assembly,Operator,1,Malaysian,1940,110,37
+120,Assembly,Line leader,3,Malaysian,2530,170,25
+121,Quality,Technician,4,Malaysian,2300,340,26
+122,Machining,Line leader,3,Malaysian,2230,190,13
+123,Machining,Operator,1,Malaysian,1970,90,25
+124,Assembly,Operator,1,Malaysian,1710,110,33
+125,Assembly,Supervisor,6,Malaysian,3300,460,6
+126,Packing,Operator,1,Foreign,1700,170,28
+127,Assembly,Senior operator,2,Malaysian,2010,220,32
+128,Maintenance,Technician,4,Malaysian,2630,190,21
+129,Warehouse,Operator,1,Malaysian,1760,160,27
+130,Warehouse,Operator,1,Malaysian,1720,150,29
+131,Assembly,Senior operator,2,Malaysian,2330,190,14
+132,Assembly,Operator,1,Foreign,1700,90,50
+133,Assembly,Operator,1,Foreign,1740,180,31
+134,Machining,Operator,1,Malaysian,1700,100,35
+135,Assembly,Operator,1,Malaysian,2010,120,35
+136,Packing,Operator,1,Malaysian,1790,190,22
+137,Machining,Operator,1,Malaysian,1710,140,42
+138,Warehouse,Operator,1,Malaysian,1810,160,17
+139,Assembly,Operator,1,Foreign,1780,200,43
+140,Assembly,Operator,1,Foreign,1790,200,41
+141,Assembly,Senior operator,2,Malaysian,2070,200,32
+142,Maintenance,Technician,4,Malaysian,2360,320,29
+143,Packing,Operator,1,Malaysian,1740,90,19
+144,Packing,Operator,1,Malaysian,1980,120,26
+145,Maintenance,Technician,4,Malaysian,2550,260,15
+146,Packing,Operator,1,Malaysian,2120,140,29
+147,Maintenance,Technician,4,Malaysian,3360,200,11
+148,Warehouse,Operator,1,Malaysian,1700,180,37
+149,Packing,Senior operator,2,Malaysian,2090,130,29
+150,Assembly,Operator,1,Foreign,1700,150,24
+151,Office,Clerk,5,Malaysian,2550,110,2
+152,Assembly,Operator,1,Malaysian,1700,180,29
+153,Assembly,Supervisor,6,Malaysian,3370,360,5
+154,Assembly,Operator,1,Foreign,1780,130,41
+155,Warehouse,Senior operator,2,Malaysian,2040,160,21
+156,Machining,Senior operator,2,Malaysian,2340,140,21
+157,Office,Clerk,5,Malaysian,2150,160,5
+158,Machining,Operator,1,Malaysian,1720,140,27
+159,Packing,Senior operator,2,Malaysian,2110,240,15
+160,Machining,Operator,1,Foreign,1700,120,34
+161,Maintenance,Technician,4,Malaysian,3320,300,30
+162,Assembly,Operator,1,Malaysian,1760,130,36
+163,Packing,Operator,1,Malaysian,2100,110,28
+164,Assembly,Operator,1,Foreign,1700,140,42
+165,Assembly,Operator,1,Malaysian,1760,190,16
+166,Packing,Operator,1,Foreign,1790,180,45
+167,Maintenance,Engineer or executive,7,Malaysian,6170,530,0
+168,Machining,Operator,1,Malaysian,1870,140,22
+169,Packing,Operator,1,Malaysian,1700,110,42
+170,Machining,Line leader,3,Malaysian,2640,160,14
+171,Assembly,Senior operator,2,Malaysian,2140,220,15
+172,Assembly,Operator,1,Foreign,1740,130,34
+173,Warehouse,Senior operator,2,Malaysian,2120,150,27
+174,Office,Engineer or executive,7,Malaysian,6920,580,0
+175,Machining,Operator,1,Foreign,1810,150,38
+176,Maintenance,Technician,4,Malaysian,2640,250,30
+177,Packing,Senior operator,2,Malaysian,1950,110,28
+178,Packing,Operator,1,Malaysian,1760,120,35
+179,Office,Clerk,5,Malaysian,3060,220,6
+180,Assembly,Operator,1,Malaysian,1860,160,20
+181,Packing,Operator,1,Malaysian,1880,130,16
+182,Maintenance,Technician,4,Malaysian,2230,250,21
+183,Office,Engineer or executive,7,Malaysian,4950,510,0
+184,Assembly,Operator,1,Foreign,1840,170,26
+185,Assembly,Operator,1,Malaysian,2040,180,30
+186,Machining,Operator,1,Foreign,1770,160,52
+187,Assembly,Line leader,3,Malaysian,2700,250,16
+188,Machining,Operator,1,Malaysian,2140,180,43
+189,Assembly,Senior operator,2,Malaysian,2330,220,16
+190,Assembly,Senior operator,2,Malaysian,2320,120,14
+191,Quality,Technician,4,Malaysian,2990,270,25
+192,Office,Clerk,5,Malaysian,2530,120,3
+193,Machining,Operator,1,Malaysian,2090,180,27
+194,Packing,Operator,1,Malaysian,2110,90,35
+195,Machining,Operator,1,Malaysian,1870,120,18
+196,Assembly,Operator,1,Malaysian,1730,150,16
+197,Assembly,Operator,1,Malaysian,1900,190,29
+198,Maintenance,Technician,4,Malaysian,2240,340,22
+199,Machining,Operator,1,Malaysian,1760,180,34
+200,Office,Clerk,5,Malaysian,2080,160,3
+201,Packing,Operator,1,Malaysian,1720,190,24
+202,Quality,Technician,4,Malaysian,2700,250,18
+203,Assembly,Operator,1,Malaysian,2000,110,30
+204,Office,Engineer or executive,7,Malaysian,5100,410,0
+205,Machining,Operator,1,Malaysian,1920,100,22
+206,Assembly,Senior operator,2,Malaysian,2200,160,28
+207,Packing,Supervisor,6,Malaysian,3970,270,2
+208,Machining,Operator,1,Malaysian,2120,130,31
+209,Maintenance,Engineer or executive,7,Malaysian,4550,450,0
+210,Assembly,Operator,1,Malaysian,2150,160,31
+211,Warehouse,Clerk,5,Malaysian,2330,230,2
+212,Warehouse,Senior operator,2,Malaysian,2180,210,12
+213,Machining,Supervisor,6,Malaysian,4090,380,11
+214,Office,Engineer or executive,7,Malaysian,4230,310,0
+215,Warehouse,Operator,1,Malaysian,2100,190,19
+216,Office,Clerk,5,Malaysian,2070,190,1
+217,Packing,Operator,1,Malaysian,1760,190,25
+218,Packing,Operator,1,Malaysian,1850,130,30
+219,Assembly,Senior operator,2,Malaysian,2420,160,22
+220,Machining,Senior operator,2,Malaysian,1920,240,23
+221,Machining,Senior operator,2,Malaysian,2430,160,30
+222,Office,Engineer or executive,7,Malaysian,3730,430,0
+223,Packing,Line leader,3,Malaysian,2560,240,19
+224,Assembly,Operator,1,Malaysian,1700,160,28
+225,Warehouse,Operator,1,Malaysian,1700,130,19
+226,Quality,Technician,4,Malaysian,2220,170,9
+227,Packing,Operator,1,Malaysian,1710,100,15
+228,Maintenance,Technician,4,Malaysian,2540,340,17
+229,Machining,Operator,1,Malaysian,1720,120,35
+230,Packing,Operator,1,Foreign,1750,90,39
+231,Machining,Operator,1,Foreign,1850,100,35
+232,Maintenance,Technician,4,Malaysian,2290,290,23
+233,Quality,Technician,4,Malaysian,2210,210,12
+234,Packing,Senior operator,2,Malaysian,1930,200,34
+235,Assembly,Operator,1,Foreign,1800,130,39
+236,Assembly,Operator,1,Malaysian,1980,190,43
+237,Assembly,Operator,1,Malaysian,2130,110,21
+238,Assembly,Operator,1,Malaysian,1910,110,33
+239,Machining,Senior operator,2,Malaysian,2040,180,29
+240,Maintenance,Technician,4,Malaysian,3410,180,9
+241,Assembly,Operator,1,Malaysian,1730,180,27
+242,Warehouse,Line leader,3,Malaysian,2240,170,18
+243,Assembly,Operator,1,Malaysian,1790,150,14
+244,Packing,Operator,1,Foreign,1700,200,47
+245,Assembly,Line leader,3,Malaysian,2580,160,14
+246,Warehouse,Clerk,5,Malaysian,3570,160,0
+247,Packing,Operator,1,Malaysian,1970,180,16
+248,Packing,Line leader,3,Malaysian,2200,270,9
+249,Machining,Operator,1,Malaysian,1700,200,44
+250,Office,Clerk,5,Malaysian,3020,250,2
+251,Maintenance,Technician,4,Malaysian,2530,270,25
+252,Assembly,Senior operator,2,Malaysian,2180,110,26
+253,Assembly,Operator,1,Foreign,1700,120,35
+254,Packing,Operator,1,Malaysian,2120,150,20
+255,Packing,Operator,1,Malaysian,1780,140,12
+256,Office,Clerk,5,Malaysian,3240,140,3
+257,Machining,Operator,1,Foreign,1710,170,30
+258,Quality,Supervisor,6,Malaysian,4220,500,7
+259,Warehouse,Line leader,3,Malaysian,2530,220,20
+260,Assembly,Operator,1,Malaysian,1980,110,33
+261,Office,Clerk,5,Malaysian,2020,160,2
+262,Warehouse,Operator,1,Foreign,1710,90,49
+263,Assembly,Operator,1,Malaysian,1920,190,12
+264,Assembly,Operator,1,Malaysian,1700,140,40
+265,Quality,Technician,4,Malaysian,3410,170,8
+266,Assembly,Operator,1,Malaysian,2140,140,37
+267,Machining,Operator,1,Malaysian,1850,120,15
+268,Maintenance,Technician,4,Malaysian,2390,160,11
+269,Warehouse,Operator,1,Malaysian,1900,180,35
+270,Packing,Senior operator,2,Malaysian,1980,170,18
+271,Office,Clerk,5,Malaysian,3390,150,3
+272,Packing,Operator,1,Malaysian,1710,180,41
+273,Assembly,Operator,1,Malaysian,2090,190,24
+274,Assembly,Operator,1,Malaysian,1850,130,13
+275,Warehouse,Operator,1,Malaysian,1890,150,22
+276,Machining,Senior operator,2,Malaysian,2320,240,14
+277,Machining,Operator,1,Malaysian,1730,140,22
+278,Machining,Operator,1,Malaysian,1890,110,25
+279,Assembly,Operator,1,Malaysian,2110,120,37
+280,Assembly,Operator,1,Malaysian,1920,100,21
+281,Warehouse,Operator,1,Malaysian,1730,110,14
+282,Machining,Operator,1,Malaysian,1980,80,19
+283,Machining,Line leader,3,Malaysian,2440,230,8
+284,Packing,Operator,1,Malaysian,1860,80,33
+285,Assembly,Operator,1,Malaysian,2060,170,28
+286,Office,Engineer or executive,7,Malaysian,7100,340,0
+287,Office,Clerk,5,Malaysian,2350,240,2
+288,Warehouse,Clerk,5,Malaysian,2420,140,0
+289,Packing,Senior operator,2,Malaysian,2130,130,29
+290,Assembly,Operator,1,Malaysian,1870,90,19
+291,Warehouse,Senior operator,2,Malaysian,2350,220,15
+292,Assembly,Operator,1,Malaysian,2060,110,43
+293,Quality,Engineer or executive,7,Malaysian,3700,550,0
+294,Packing,Operator,1,Malaysian,1780,170,41
+295,Office,Engineer or executive,7,Malaysian,3620,470,0
+296,Packing,Operator,1,Malaysian,1820,100,23
+297,Packing,Operator,1,Foreign,1720,120,52
+298,Machining,Operator,1,Malaysian,2140,110,43
+299,Packing,Operator,1,Foreign,1720,110,29
+300,Assembly,Operator,1,Malaysian,1700,80,39
+301,Assembly,Line leader,3,Malaysian,2880,190,15
+302,Office,Clerk,5,Malaysian,2150,250,2
+303,Office,Manager,8,Malaysian,8620,720,0
+304,Packing,Operator,1,Malaysian,1810,110,40
+305,Assembly,Operator,1,Malaysian,1720,90,42
+306,Machining,Operator,1,Malaysian,2120,180,28
+307,Quality,Technician,4,Malaysian,2680,210,24
+308,Assembly,Operator,1,Malaysian,1780,180,39
+309,Assembly,Operator,1,Malaysian,1760,100,40
+310,Machining,Operator,1,Foreign,1700,130,32
+311,Packing,Line leader,3,Malaysian,2670,190,15
+312,Machining,Operator,1,Malaysian,1710,110,29
+313,Quality,Technician,4,Malaysian,3300,260,11
+314,Assembly,Supervisor,6,Malaysian,3320,390,0
+315,Warehouse,Operator,1,Malaysian,1720,170,44
+316,Warehouse,Operator,1,Malaysian,1700,160,34
+317,Assembly,Operator,1,Malaysian,1750,190,37
+318,Machining,Senior operator,2,Malaysian,2350,120,18
+319,Machining,Operator,1,Malaysian,2030,110,39
+320,Packing,Senior operator,2,Malaysian,2440,230,31
+321,Assembly,Operator,1,Foreign,1850,150,43
+322,Packing,Operator,1,Malaysian,1860,160,44
+323,Assembly,Operator,1,Malaysian,1700,110,43
+324,Quality,Technician,4,Malaysian,2430,240,14
+325,Warehouse,Operator,1,Malaysian,1800,130,38
+326,Assembly,Operator,1,Malaysian,2120,200,38
+327,Assembly,Operator,1,Malaysian,1800,120,13
+328,Machining,Operator,1,Malaysian,1980,130,12
+329,Assembly,Senior operator,2,Malaysian,2250,220,18
+330,Quality,Supervisor,6,Malaysian,3980,420,7
+331,Assembly,Operator,1,Foreign,1710,120,33
+332,Assembly,Operator,1,Malaysian,1840,160,35
+333,Machining,Operator,1,Foreign,1700,160,24
+334,Warehouse,Operator,1,Malaysian,2040,170,41
+335,Maintenance,Supervisor,6,Malaysian,3650,270,8
+336,Packing,Operator,1,Malaysian,1770,130,42
+337,Machining,Operator,1,Malaysian,2020,160,19
+338,Packing,Senior operator,2,Malaysian,2220,240,25
+339,Machining,Operator,1,Malaysian,1890,180,26
+340,Office,Manager,8,Malaysian,12470,860,0
+341,Machining,Operator,1,Malaysian,1740,110,26
+342,Packing,Operator,1,Malaysian,1700,150,29
+343,Assembly,Operator,1,Malaysian,2030,190,17
+344,Quality,Technician,4,Malaysian,3250,170,10
+345,Assembly,Operator,1,Foreign,1770,200,34
+346,Machining,Line leader,3,Malaysian,2600,240,24
+347,Maintenance,Technician,4,Malaysian,2280,230,14
+348,Assembly,Senior operator,2,Malaysian,2390,150,23
+349,Assembly,Operator,1,Malaysian,1770,110,42
+350,Warehouse,Clerk,5,Malaysian,3020,230,1
+351,Assembly,Operator,1,Foreign,1700,110,41
+352,Office,Clerk,5,Malaysian,2090,110,4
+353,Office,Clerk,5,Malaysian,3260,200,4
+354,Packing,Senior operator,2,Malaysian,2020,150,26
+355,Assembly,Operator,1,Foreign,1720,140,26
+356,Warehouse,Operator,1,Malaysian,1920,110,21
+357,Quality,Technician,4,Malaysian,2400,270,30
+358,Assembly,Operator,1,Malaysian,1750,90,18
+359,Machining,Line leader,3,Malaysian,2370,150,9
+360,Packing,Senior operator,2,Malaysian,2410,210,26
+361,Assembly,Supervisor,6,Malaysian,3770,310,11
+362,Assembly,Supervisor,6,Malaysian,3750,290,3
+363,Assembly,Operator,1,Foreign,1810,120,33
+364,Warehouse,Clerk,5,Malaysian,3050,110,4
+365,Packing,Operator,1,Malaysian,1860,100,22
+366,Machining,Operator,1,Malaysian,2110,100,36
+367,Assembly,Line leader,3,Malaysian,2660,190,27
+368,Assembly,Operator,1,Foreign,1700,90,39
+369,Packing,Operator,1,Malaysian,1860,150,31
+370,Quality,Engineer or executive,7,Malaysian,3960,350,0
+371,Assembly,Senior operator,2,Malaysian,2100,160,14
+372,Packing,Senior operator,2,Malaysian,2100,180,18
+373,Assembly,Senior operator,2,Malaysian,1900,240,14
+374,Assembly,Senior operator,2,Malaysian,2380,170,36
+375,Assembly,Operator,1,Malaysian,2070,160,22
+376,Machining,Senior operator,2,Malaysian,2180,220,33
+377,Assembly,Operator,1,Foreign,1700,130,21
+378,Warehouse,Operator,1,Malaysian,1710,160,27
+379,Warehouse,Operator,1,Malaysian,1860,150,25
+380,Machining,Operator,1,Malaysian,1760,90,30
+381,Assembly,Operator,1,Malaysian,1740,170,32
+382,Maintenance,Supervisor,6,Malaysian,4020,440,1
+383,Assembly,Operator,1,Malaysian,1720,90,18
+384,Assembly,Operator,1,Malaysian,1810,130,37
+385,Assembly,Operator,1,Foreign,1820,120,34
+386,Machining,Operator,1,Malaysian,2140,130,35
+387,Machining,Operator,1,Malaysian,1710,140,36
+388,Machining,Line leader,3,Malaysian,2620,250,12
+389,Assembly,Operator,1,Malaysian,1920,110,23
+390,Packing,Operator,1,Malaysian,1710,190,35
+391,Maintenance,Technician,4,Malaysian,2980,240,9
+392,Maintenance,Technician,4,Malaysian,3250,350,23
+393,Packing,Operator,1,Foreign,1700,140,49
+394,Assembly,Supervisor,6,Malaysian,3900,420,9
+395,Assembly,Operator,1,Malaysian,1700,160,35
+396,Packing,Senior operator,2,Malaysian,2370,180,35
+397,Assembly,Operator,1,Malaysian,2090,190,29
+398,Quality,Technician,4,Malaysian,2580,210,22
+399,Packing,Operator,1,Foreign,1800,110,27
+400,Assembly,Operator,1,Malaysian,1710,180,42
+401,Machining,Senior operator,2,Malaysian,2170,150,33
+402,Maintenance,Engineer or executive,7,Malaysian,5430,530,0
+403,Office,Clerk,5,Malaysian,2580,210,2
+404,Assembly,Operator,1,Malaysian,1710,180,44
+405,Maintenance,Technician,4,Malaysian,2510,300,16
+406,Machining,Operator,1,Malaysian,1930,130,42
+407,Maintenance,Engineer or executive,7,Malaysian,5620,510,0
+408,Machining,Operator,1,Malaysian,1750,180,34
+409,Packing,Operator,1,Foreign,1800,110,46
+410,Packing,Operator,1,Foreign,1700,130,24
+411,Warehouse,Operator,1,Malaysian,1730,140,21
+412,Assembly,Operator,1,Malaysian,1720,180,23
+413,Warehouse,Operator,1,Malaysian,2040,180,17
+414,Warehouse,Operator,1,Malaysian,2110,110,33
+415,Packing,Operator,1,Malaysian,1850,190,39
+416,Assembly,Operator,1,Foreign,1770,140,28
+417,Assembly,Operator,1,Malaysian,1970,130,22
+418,Machining,Senior operator,2,Malaysian,2290,160,28
+419,Assembly,Operator,1,Malaysian,1760,130,37
+420,Assembly,Operator,1,Foreign,1770,160,20
+421,Packing,Operator,1,Malaysian,1850,150,13
+422,Warehouse,Operator,1,Foreign,1770,120,49
+423,Warehouse,Line leader,3,Malaysian,2700,260,19
+424,Assembly,Operator,1,Malaysian,1770,190,34
+425,Assembly,Operator,1,Foreign,1740,110,41
+426,Assembly,Operator,1,Foreign,1730,150,41
+427,Packing,Operator,1,Foreign,1700,120,39
+428,Assembly,Operator,1,Malaysian,2120,120,24
+429,Assembly,Senior operator,2,Malaysian,2160,240,18
+430,Machining,Operator,1,Malaysian,2130,100,17
+431,Packing,Operator,1,Malaysian,1730,120,32
+432,Maintenance,Supervisor,6,Malaysian,3400,300,4
+433,Maintenance,Technician,4,Malaysian,2460,200,28
+434,Machining,Senior operator,2,Malaysian,1950,160,31
+435,Office,Clerk,5,Malaysian,3380,220,0
+436,Assembly,Operator,1,Malaysian,2000,90,32
+437,Machining,Senior operator,2,Malaysian,2370,220,23
+438,Assembly,Operator,1,Malaysian,2090,170,22
+439,Assembly,Operator,1,Malaysian,1870,180,42
+440,Packing,Senior operator,2,Malaysian,2360,120,27
+441,Assembly,Operator,1,Foreign,1700,90,36
+442,Assembly,Operator,1,Malaysian,1700,130,38
+443,Office,Clerk,5,Malaysian,2190,100,4
+444,Packing,Line leader,3,Malaysian,2560,280,11
+445,Machining,Operator,1,Malaysian,1750,90,17
+446,Maintenance,Technician,4,Malaysian,2950,330,17
+447,Machining,Operator,1,Foreign,1700,130,28
+448,Maintenance,Technician,4,Malaysian,2920,170,9
+449,Packing,Operator,1,Malaysian,1900,100,15
+450,Assembly,Operator,1,Foreign,1700,170,26
+451,Warehouse,Operator,1,Malaysian,1730,130,31
+452,Warehouse,Senior operator,2,Malaysian,2160,120,28
+453,Assembly,Operator,1,Foreign,1700,170,47
+454,Warehouse,Operator,1,Malaysian,2010,120,25
+455,Maintenance,Technician,4,Malaysian,3130,270,19
+456,Assembly,Operator,1,Foreign,1820,170,28
+457,Office,Clerk,5,Malaysian,2690,190,0
+458,Maintenance,Technician,4,Malaysian,2450,290,11
+459,Assembly,Operator,1,Malaysian,2080,120,26
+460,Machining,Operator,1,Malaysian,1710,130,29
+461,Warehouse,Senior operator,2,Malaysian,2010,250,13
+462,Warehouse,Senior operator,2,Malaysian,2110,120,26
+463,Machining,Senior operator,2,Malaysian,1900,160,19
+464,Quality,Technician,4,Malaysian,2350,310,19
+465,Assembly,Operator,1,Malaysian,2100,140,21
+466,Assembly,Operator,1,Malaysian,1880,180,22
+467,Office,Manager,8,Malaysian,12760,680,0
+468,Office,Clerk,5,Malaysian,2260,210,3
+469,Packing,Operator,1,Malaysian,1790,90,30
+470,Office,Engineer or executive,7,Malaysian,5360,500,0
+471,Packing,Operator,1,Malaysian,1770,90,13
+472,Warehouse,Operator,1,Malaysian,1700,200,16
+473,Warehouse,Clerk,5,Malaysian,3030,120,1
+474,Assembly,Senior operator,2,Malaysian,2190,150,13
+475,Warehouse,Operator,1,Malaysian,1700,140,27
+476,Assembly,Senior operator,2,Malaysian,2300,190,34
+477,Packing,Operator,1,Malaysian,1780,110,16
+478,Assembly,Operator,1,Foreign,1720,160,42
+479,Maintenance,Technician,4,Malaysian,2570,340,12
+480,Assembly,Operator,1,Malaysian,2020,180,18
+481,Maintenance,Technician,4,Malaysian,2510,320,28
+482,Warehouse,Senior operator,2,Malaysian,1950,240,17
+483,Packing,Operator,1,Malaysian,1710,120,44
+484,Warehouse,Operator,1,Foreign,1710,140,31
+485,Maintenance,Technician,4,Malaysian,3330,310,22
+486,Assembly,Operator,1,Foreign,1720,190,41
+487,Assembly,Operator,1,Foreign,1720,120,42
+488,Quality,Engineer or executive,7,Malaysian,4810,590,0
+489,Assembly,Operator,1,Foreign,1820,180,41
+490,Assembly,Operator,1,Foreign,1720,180,47
+491,Maintenance,Technician,4,Malaysian,2570,260,22
+492,Assembly,Operator,1,Foreign,1720,90,48
+493,Packing,Operator,1,Malaysian,1790,120,44
+494,Packing,Operator,1,Foreign,1800,190,21
+495,Machining,Supervisor,6,Malaysian,4370,390,10
+496,Maintenance,Technician,4,Malaysian,3000,170,27
+497,Warehouse,Operator,1,Malaysian,1850,130,16
+498,Assembly,Operator,1,Foreign,1750,180,26
+499,Packing,Supervisor,6,Malaysian,4050,440,12
+500,Packing,Operator,1,Malaysian,1740,100,14
+501,Machining,Line leader,3,Malaysian,2640,280,21
+502,Assembly,Operator,1,Foreign,1700,100,31
+503,Assembly,Operator,1,Malaysian,1920,180,39
+504,Machining,Operator,1,Malaysian,1860,120,34
+505,Machining,Line leader,3,Malaysian,2350,160,21
+506,Assembly,Senior operator,2,Malaysian,2420,150,19
+507,Maintenance,Technician,4,Malaysian,2250,260,24
+508,Office,Manager,8,Malaysian,10670,1000,0
+509,Machining,Operator,1,Malaysian,2070,180,17
+510,Warehouse,Operator,1,Malaysian,1710,180,25
+511,Office,Manager,8,Malaysian,11880,1170,0
+512,Assembly,Operator,1,Malaysian,1700,90,13
+513,Maintenance,Technician,4,Malaysian,2530,160,18
+514,Assembly,Operator,1,Malaysian,1730,180,43
+515,Assembly,Operator,1,Malaysian,1830,90,35
+516,Assembly,Operator,1,Malaysian,1770,100,19
+517,Packing,Operator,1,Foreign,1720,100,31
+518,Assembly,Senior operator,2,Malaysian,2260,210,20
+519,Packing,Operator,1,Malaysian,1790,150,14
+520,Quality,Technician,4,Malaysian,3230,310,23
+521,Packing,Senior operator,2,Malaysian,1980,160,26
+522,Packing,Senior operator,2,Malaysian,1900,210,17
+523,Quality,Supervisor,6,Malaysian,3200,400,4
+524,Assembly,Senior operator,2,Malaysian,1900,170,19
+525,Packing,Operator,1,Malaysian,1710,120,26
+526,Quality,Technician,4,Malaysian,3330,230,19
+527,Office,Clerk,5,Malaysian,3400,120,2
+528,Assembly,Senior operator,2,Malaysian,2210,170,33
+529,Warehouse,Supervisor,6,Malaysian,3740,330,4
+530,Assembly,Operator,1,Malaysian,1730,100,37
+531,Warehouse,Clerk,5,Malaysian,2130,170,4
+532,Assembly,Operator,1,Malaysian,1780,90,38
+533,Machining,Senior operator,2,Malaysian,2390,140,19
+534,Assembly,Senior operator,2,Malaysian,1940,120,23
+535,Assembly,Line leader,3,Malaysian,2340,180,21
+536,Assembly,Operator,1,Malaysian,1770,180,22
+537,Packing,Operator,1,Malaysian,2100,150,19
+538,Warehouse,Senior operator,2,Malaysian,1900,120,10
+539,Warehouse,Operator,1,Malaysian,2030,190,43
+540,Packing,Operator,1,Foreign,1700,120,33
+541,Machining,Operator,1,Malaysian,2070,180,24
+542,Packing,Operator,1,Foreign,1830,140,26
+543,Machining,Operator,1,Malaysian,2040,120,21
+544,Warehouse,Line leader,3,Malaysian,2870,230,11
+545,Office,Engineer or executive,7,Malaysian,3620,510,0
+546,Warehouse,Operator,1,Malaysian,1910,100,19
+547,Machining,Supervisor,6,Malaysian,3680,390,9
+548,Office,Clerk,5,Malaysian,2490,190,5
+549,Warehouse,Operator,1,Malaysian,1910,140,22
+550,Assembly,Operator,1,Malaysian,1790,150,40
+551,Office,Engineer or executive,7,Malaysian,3840,360,0
+552,Assembly,Operator,1,Malaysian,2140,120,19
+553,Assembly,Operator,1,Malaysian,1760,190,25
+554,Assembly,Operator,1,Foreign,1750,200,26
+555,Packing,Operator,1,Malaysian,1760,200,32
+556,Packing,Senior operator,2,Malaysian,2260,230,10
+557,Machining,Operator,1,Foreign,1720,170,51
+558,Machining,Operator,1,Malaysian,2100,190,20
+559,Assembly,Operator,1,Malaysian,1760,140,28
+560,Warehouse,Operator,1,Malaysian,1760,140,17
+561,Assembly,Operator,1,Malaysian,1870,100,14
+562,Office,Clerk,5,Malaysian,2050,220,2
+563,Assembly,Operator,1,Malaysian,1830,150,34
+564,Assembly,Operator,1,Malaysian,1710,160,36
+565,Warehouse,Line leader,3,Malaysian,2810,290,13
+566,Machining,Senior operator,2,Malaysian,2050,220,21
+567,Assembly,Operator,1,Malaysian,1820,110,21
+568,Assembly,Operator,1,Malaysian,1710,120,35
+569,Assembly,Operator,1,Malaysian,1940,110,25
+570,Machining,Supervisor,6,Malaysian,4130,290,8
+571,Warehouse,Line leader,3,Malaysian,2690,240,9
+572,Quality,Technician,4,Malaysian,2530,270,26
+573,Warehouse,Operator,1,Malaysian,1810,90,25
+574,Office,Clerk,5,Malaysian,3570,240,0
+575,Office,Clerk,5,Malaysian,2000,210,2
+576,Assembly,Operator,1,Foreign,1760,150,21
+577,Packing,Operator,1,Foreign,1750,100,36
+578,Packing,Operator,1,Malaysian,1700,100,32
+579,Assembly,Operator,1,Foreign,1770,90,31
+580,Quality,Engineer or executive,7,Malaysian,5100,320,0
+581,Assembly,Operator,1,Malaysian,1850,130,39
+582,Office,Clerk,5,Malaysian,2070,180,1
+583,Maintenance,Technician,4,Malaysian,2520,220,25
+584,Machining,Operator,1,Malaysian,2070,110,23
+585,Warehouse,Line leader,3,Malaysian,2470,220,17
+586,Quality,Technician,4,Malaysian,2920,230,14
+587,Warehouse,Operator,1,Malaysian,1790,100,21
+588,Assembly,Operator,1,Foreign,1770,100,49
+589,Assembly,Operator,1,Malaysian,1850,130,17
+590,Assembly,Senior operator,2,Malaysian,2120,200,22
+591,Packing,Supervisor,6,Malaysian,4020,440,11
+592,Assembly,Operator,1,Malaysian,1720,160,19
+593,Assembly,Operator,1,Malaysian,1760,160,37
+594,Machining,Operator,1,Malaysian,1890,100,15
+595,Assembly,Senior operator,2,Malaysian,2050,170,31
+596,Assembly,Operator,1,Malaysian,2000,110,40
+597,Assembly,Operator,1,Foreign,1830,150,41
+598,Office,Engineer or executive,7,Malaysian,4470,430,0
+599,Warehouse,Operator,1,Malaysian,2110,180,35
+600,Assembly,Operator,1,Malaysian,1970,120,19
+601,Assembly,Operator,1,Malaysian,2020,100,36
+602,Assembly,Operator,1,Foreign,1710,200,33
+603,Office,Engineer or executive,7,Malaysian,7030,420,0
+604,Assembly,Senior operator,2,Malaysian,1980,130,19
+605,Assembly,Operator,1,Malaysian,1790,100,25
+606,Packing,Operator,1,Malaysian,1800,160,26
+607,Packing,Operator,1,Foreign,1760,100,48
+608,Assembly,Line leader,3,Malaysian,2420,210,18
+609,Assembly,Operator,1,Foreign,1720,110,45
+610,Quality,Technician,4,Malaysian,2220,200,15
+611,Assembly,Line leader,3,Malaysian,2370,170,18
+612,Assembly,Operator,1,Malaysian,1780,110,17
+613,Assembly,Operator,1,Foreign,1850,110,39
+614,Warehouse,Operator,1,Malaysian,1780,120,40
+615,Packing,Senior operator,2,Malaysian,1970,210,33
+616,Warehouse,Operator,1,Foreign,1700,100,31
+617,Assembly,Operator,1,Foreign,1700,120,27
+618,Warehouse,Operator,1,Foreign,1760,100,31
+619,Machining,Operator,1,Malaysian,2010,180,25
+620,Warehouse,Senior operator,2,Malaysian,1990,220,29
+621,Machining,Operator,1,Foreign,1710,160,37
+622,Machining,Senior operator,2,Malaysian,2130,130,20
+623,Assembly,Senior operator,2,Malaysian,2230,200,22
+624,Assembly,Operator,1,Foreign,1710,140,44
+625,Assembly,Operator,1,Malaysian,2130,150,32
+626,Assembly,Supervisor,6,Malaysian,4470,360,6
+627,Quality,Technician,4,Malaysian,2240,280,15
+628,Assembly,Line leader,3,Malaysian,2300,180,28
+629,Office,Clerk,5,Malaysian,2450,190,4
+630,Machining,Operator,1,Malaysian,2020,90,22
+631,Assembly,Operator,1,Malaysian,1820,90,14
+632,Packing,Operator,1,Malaysian,1730,120,17
+633,Assembly,Operator,1,Malaysian,1760,190,21
+634,Warehouse,Operator,1,Foreign,1710,180,21
+635,Quality,Technician,4,Malaysian,3300,220,25
+636,Machining,Supervisor,6,Malaysian,3340,470,11
+637,Assembly,Line leader,3,Malaysian,2590,250,27
+638,Office,Clerk,5,Malaysian,2510,230,2
+639,Maintenance,Engineer or executive,7,Malaysian,7250,400,0
+640,Packing,Operator,1,Malaysian,1870,140,27
+641,Packing,Operator,1,Foreign,1810,190,22
+642,Assembly,Operator,1,Malaysian,1980,140,43
+643,Maintenance,Technician,4,Malaysian,2290,160,24
+644,Assembly,Operator,1,Malaysian,2010,100,33
+645,Assembly,Operator,1,Malaysian,1980,180,35
+646,Packing,Operator,1,Foreign,1700,180,23
+647,Quality,Technician,4,Malaysian,2650,240,8
+648,Warehouse,Operator,1,Malaysian,1750,180,16
+649,Assembly,Senior operator,2,Malaysian,2330,240,14
+650,Packing,Operator,1,Malaysian,1710,200,21
+651,Assembly,Operator,1,Malaysian,1920,200,36
+652,Assembly,Operator,1,Malaysian,1780,150,29
+653,Packing,Operator,1,Malaysian,1940,150,15
+654,Assembly,Operator,1,Malaysian,1750,180,36
+655,Office,Clerk,5,Malaysian,2340,130,0
+656,Packing,Operator,1,Malaysian,1850,130,19
+657,Packing,Operator,1,Malaysian,1780,90,39
+658,Warehouse,Senior operator,2,Malaysian,2200,220,16
+659,Packing,Operator,1,Malaysian,2130,140,27
+660,Packing,Supervisor,6,Malaysian,3570,270,6
+661,Office,Clerk,5,Malaysian,2500,110,2
+662,Assembly,Operator,1,Foreign,1710,120,44
+663,Machining,Operator,1,Foreign,1700,190,30
+664,Assembly,Senior operator,2,Malaysian,2280,180,31
+665,Assembly,Line leader,3,Malaysian,2320,210,19
+666,Quality,Supervisor,6,Malaysian,3800,390,4
+667,Machining,Senior operator,2,Malaysian,2260,230,30
+668,Machining,Operator,1,Malaysian,1950,140,12
+669,Office,Clerk,5,Malaysian,3220,200,3
+670,Packing,Operator,1,Malaysian,1700,100,12
+671,Packing,Operator,1,Malaysian,1870,100,28
+672,Packing,Operator,1,Malaysian,1910,90,34
+673,Machining,Senior operator,2,Malaysian,2040,120,26
+674,Maintenance,Engineer or executive,7,Malaysian,3860,390,0
+675,Assembly,Senior operator,2,Malaysian,2100,220,35
+676,Assembly,Operator,1,Malaysian,1700,130,12
+677,Assembly,Line leader,3,Malaysian,2540,210,27
+678,Office,Engineer or executive,7,Malaysian,5580,530,0
+679,Machining,Operator,1,Malaysian,1700,170,24
+680,Assembly,Senior operator,2,Malaysian,2270,250,33
+681,Packing,Operator,1,Foreign,1800,130,21
+682,Assembly,Line leader,3,Malaysian,2260,150,15
+683,Warehouse,Operator,1,Malaysian,2130,80,33
+684,Assembly,Operator,1,Malaysian,2130,180,39
+685,Packing,Operator,1,Malaysian,1700,120,25
+686,Office,Clerk,5,Malaysian,2780,100,2
+687,Assembly,Operator,1,Malaysian,1830,130,30
+688,Maintenance,Technician,4,Malaysian,2810,170,8
+689,Packing,Senior operator,2,Malaysian,2140,140,11
+690,Assembly,Operator,1,Malaysian,1700,90,21
+691,Machining,Operator,1,Foreign,1840,90,47
+692,Packing,Operator,1,Foreign,1700,120,47
+693,Office,Engineer or executive,7,Malaysian,4530,460,0
+694,Packing,Operator,1,Malaysian,1940,160,21
+695,Assembly,Operator,1,Foreign,1700,170,20
+696,Machining,Operator,1,Malaysian,1930,190,17
+697,Warehouse,Operator,1,Foreign,1760,170,34
+698,Machining,Operator,1,Foreign,1840,100,23
+699,Office,Clerk,5,Malaysian,2230,200,6
+700,Assembly,Operator,1,Malaysian,2040,160,44
+701,Quality,Technician,4,Malaysian,3200,310,29
+702,Office,Engineer or executive,7,Malaysian,3670,470,0
+703,Assembly,Operator,1,Malaysian,1810,160,28
+704,Warehouse,Operator,1,Malaysian,1730,140,16
+705,Assembly,Operator,1,Malaysian,1960,120,20
+706,Warehouse,Operator,1,Malaysian,1710,100,38
+707,Machining,Operator,1,Malaysian,1980,200,43
+708,Quality,Technician,4,Malaysian,3280,230,9
+709,Packing,Operator,1,Foreign,1710,180,23
+710,Packing,Operator,1,Foreign,1760,120,28
+711,Assembly,Operator,1,Malaysian,2080,180,20
+712,Packing,Operator,1,Malaysian,1870,90,22
+713,Machining,Operator,1,Foreign,1810,190,33
+714,Packing,Operator,1,Malaysian,1720,180,39
+715,Assembly,Operator,1,Malaysian,2110,100,36
+716,Warehouse,Senior operator,2,Malaysian,2010,110,36
+717,Assembly,Operator,1,Foreign,1810,160,44
+718,Packing,Senior operator,2,Malaysian,2310,130,15
+719,Assembly,Senior operator,2,Malaysian,1930,110,29
+720,Machining,Line leader,3,Malaysian,2360,260,13
+721,Warehouse,Line leader,3,Malaysian,2270,270,12
+722,Maintenance,Technician,4,Malaysian,2250,330,30
+723,Assembly,Operator,1,Malaysian,1700,120,21
+724,Assembly,Operator,1,Malaysian,2060,160,24
+725,Assembly,Operator,1,Malaysian,1730,150,39
+726,Machining,Operator,1,Foreign,1850,140,38
+727,Packing,Senior operator,2,Malaysian,2440,180,17
+728,Assembly,Senior operator,2,Malaysian,2140,100,22
+729,Packing,Senior operator,2,Malaysian,2140,160,17
+730,Quality,Technician,4,Malaysian,3190,170,14
+731,Packing,Operator,1,Malaysian,1950,180,31
+732,Maintenance,Technician,4,Malaysian,2480,240,11
+733,Quality,Engineer or executive,7,Malaysian,4570,460,0
+734,Packing,Supervisor,6,Malaysian,3910,260,4
+735,Assembly,Operator,1,Malaysian,2010,160,39
+736,Machining,Operator,1,Foreign,1710,100,36
+737,Assembly,Operator,1,Malaysian,1760,170,33
+738,Warehouse,Line leader,3,Malaysian,2750,280,19
+739,Machining,Senior operator,2,Malaysian,1910,170,25
+740,Machining,Line leader,3,Malaysian,2310,200,28
+741,Assembly,Operator,1,Malaysian,1880,190,26
+742,Assembly,Senior operator,2,Malaysian,2100,180,29
+743,Assembly,Line leader,3,Malaysian,2230,260,9
+744,Quality,Technician,4,Malaysian,2290,220,16
+745,Assembly,Supervisor,6,Malaysian,3340,250,5
+746,Warehouse,Senior operator,2,Malaysian,2010,220,15
+747,Packing,Operator,1,Malaysian,1720,140,41
+748,Packing,Operator,1,Malaysian,1820,170,41
+749,Office,Engineer or executive,7,Malaysian,5670,430,0
+750,Machining,Line leader,3,Malaysian,2350,180,17
+751,Quality,Technician,4,Malaysian,2250,190,9
+752,Assembly,Operator,1,Foreign,1760,130,44
+753,Machining,Operator,1,Malaysian,1740,90,34
+754,Packing,Senior operator,2,Malaysian,2010,220,31
+755,Quality,Technician,4,Malaysian,2420,260,29
+756,Packing,Line leader,3,Malaysian,2810,190,17
+757,Machining,Operator,1,Foreign,1770,100,43
+758,Packing,Operator,1,Malaysian,1760,190,13
+759,Assembly,Operator,1,Malaysian,1980,130,40
+760,Assembly,Line leader,3,Malaysian,2430,230,12
+761,Assembly,Operator,1,Malaysian,1770,120,21
+762,Assembly,Senior operator,2,Malaysian,2390,240,26
+763,Packing,Operator,1,Malaysian,1940,100,39
+764,Maintenance,Technician,4,Malaysian,2200,170,29
+765,Assembly,Senior operator,2,Malaysian,2380,160,14
+766,Assembly,Operator,1,Malaysian,2010,150,23
+767,Packing,Operator,1,Malaysian,1750,90,23
+768,Assembly,Operator,1,Foreign,1830,150,26
+769,Machining,Operator,1,Malaysian,1780,190,41
+770,Packing,Operator,1,Malaysian,1710,180,31
+771,Assembly,Operator,1,Malaysian,1780,180,29
+772,Packing,Supervisor,6,Malaysian,3960,450,3
+773,Packing,Operator,1,Foreign,1780,170,39
+774,Assembly,Operator,1,Malaysian,1740,170,29
+775,Quality,Technician,4,Malaysian,2680,320,23
+776,Machining,Line leader,3,Malaysian,2840,200,22
+777,Assembly,Operator,1,Malaysian,1700,150,25
+778,Packing,Operator,1,Malaysian,1710,120,13
+779,Assembly,Operator,1,Foreign,1700,180,47
+780,Packing,Operator,1,Malaysian,1770,170,27
+781,Office,Engineer or executive,7,Malaysian,5060,400,0
+782,Assembly,Operator,1,Foreign,1730,100,31
+783,Warehouse,Operator,1,Foreign,1720,190,47
+784,Assembly,Operator,1,Malaysian,1950,180,37
+785,Machining,Operator,1,Malaysian,1720,150,19
+786,Assembly,Line leader,3,Malaysian,2860,200,23
+787,Packing,Operator,1,Malaysian,2150,200,13
+788,Assembly,Senior operator,2,Malaysian,2400,170,19
+789,Maintenance,Technician,4,Malaysian,3410,180,10
+790,Maintenance,Engineer or executive,7,Malaysian,3630,530,0
+791,Packing,Operator,1,Malaysian,1730,200,21
+792,Maintenance,Technician,4,Malaysian,3480,310,25
+793,Assembly,Supervisor,6,Malaysian,4160,430,7
+794,Assembly,Line leader,3,Malaysian,2390,290,9
+795,Assembly,Operator,1,Malaysian,1760,160,27
+796,Machining,Operator,1,Malaysian,1780,150,34
+797,Warehouse,Operator,1,Malaysian,1700,140,41
+798,Assembly,Operator,1,Malaysian,1720,200,21
+799,Assembly,Operator,1,Foreign,1730,200,36
+800,Packing,Operator,1,Foreign,1750,180,47
+801,Office,Manager,8,Malaysian,12580,530,0
+802,Assembly,Line leader,3,Malaysian,2550,160,13
+803,Office,Clerk,5,Malaysian,3590,120,5
+804,Assembly,Operator,1,Malaysian,1750,120,13
+805,Packing,Operator,1,Malaysian,1700,150,26
+806,Maintenance,Technician,4,Malaysian,2560,210,14
+807,Packing,Operator,1,Malaysian,1700,90,36
+808,Assembly,Operator,1,Foreign,1710,170,25
+809,Assembly,Operator,1,Malaysian,1830,160,29
+810,Machining,Operator,1,Malaysian,1930,180,33
+811,Warehouse,Operator,1,Malaysian,2130,170,36
+812,Assembly,Senior operator,2,Malaysian,2000,180,19
+813,Machining,Senior operator,2,Malaysian,2400,240,15
+814,Packing,Operator,1,Malaysian,1920,90,43
+815,Machining,Senior operator,2,Malaysian,2320,130,11
+816,Packing,Operator,1,Foreign,1760,190,48
+817,Assembly,Operator,1,Foreign,1700,170,47
+818,Office,Engineer or executive,7,Malaysian,4520,530,0
+819,Maintenance,Technician,4,Malaysian,3390,330,19
+820,Office,Clerk,5,Malaysian,2870,220,0
+821,Warehouse,Senior operator,2,Malaysian,2140,150,25
+822,Assembly,Operator,1,Malaysian,1930,190,42
+823,Warehouse,Operator,1,Foreign,1700,120,43
+824,Assembly,Operator,1,Malaysian,1950,90,23
+825,Maintenance,Supervisor,6,Malaysian,4320,410,6
+826,Assembly,Operator,1,Malaysian,1740,150,27
+827,Assembly,Operator,1,Malaysian,2080,180,20
+828,Packing,Operator,1,Malaysian,1880,90,28
+829,Machining,Operator,1,Malaysian,1800,120,28
+830,Packing,Operator,1,Malaysian,1800,190,42
+831,Assembly,Operator,1,Malaysian,2000,120,14
+832,Office,Clerk,5,Malaysian,2820,120,2
+833,Warehouse,Operator,1,Malaysian,1700,120,41
+834,Assembly,Operator,1,Malaysian,1710,140,17
+835,Maintenance,Technician,4,Malaysian,2260,240,30
+836,Packing,Operator,1,Malaysian,2110,180,20
+837,Packing,Line leader,3,Malaysian,2460,270,20
+838,Assembly,Operator,1,Foreign,1710,190,22
+839,Packing,Operator,1,Malaysian,1700,160,34
+840,Packing,Operator,1,Malaysian,2040,100,36
+841,Assembly,Operator,1,Foreign,1740,180,39
+842,Machining,Senior operator,2,Malaysian,2120,160,35
+843,Assembly,Operator,1,Malaysian,1790,150,37
+844,Quality,Technician,4,Malaysian,3120,260,25
+845,Maintenance,Technician,4,Malaysian,2450,310,11
+846,Packing,Operator,1,Malaysian,1790,150,32
+847,Assembly,Operator,1,Foreign,1700,180,30
+848,Maintenance,Technician,4,Malaysian,2310,270,11
+849,Assembly,Operator,1,Malaysian,2040,190,16
+850,Assembly,Operator,1,Malaysian,1720,120,39
+851,Assembly,Senior operator,2,Malaysian,1950,220,29
+852,Assembly,Operator,1,Malaysian,1790,180,17
+853,Assembly,Operator,1,Malaysian,1880,160,26
+854,Assembly,Operator,1,Malaysian,1990,150,12
+855,Office,Clerk,5,Malaysian,2560,180,6
+856,Assembly,Senior operator,2,Malaysian,2280,180,20
+857,Quality,Engineer or executive,7,Malaysian,4170,600,0
+858,Machining,Senior operator,2,Malaysian,2300,100,23
+859,Packing,Operator,1,Malaysian,1930,170,38
+860,Maintenance,Engineer or executive,7,Malaysian,3880,490,0
+861,Assembly,Operator,1,Foreign,1840,160,46
+862,Warehouse,Senior operator,2,Malaysian,2390,210,11
+863,Assembly,Line leader,3,Malaysian,2820,150,22
+864,Warehouse,Senior operator,2,Malaysian,2240,120,26
+865,Assembly,Operator,1,Malaysian,1910,100,21
+866,Office,Engineer or executive,7,Malaysian,7380,470,0
+867,Maintenance,Technician,4,Malaysian,2570,320,14
+868,Assembly,Operator,1,Malaysian,1790,90,21
+869,Maintenance,Technician,4,Malaysian,2660,310,14
+870,Packing,Senior operator,2,Malaysian,2310,170,20
+871,Maintenance,Technician,4,Malaysian,2850,240,11
+872,Machining,Operator,1,Foreign,1700,120,22
+873,Assembly,Operator,1,Malaysian,1780,80,24
+874,Packing,Operator,1,Foreign,1700,130,27
+875,Packing,Senior operator,2,Malaysian,1940,110,36
+876,Warehouse,Senior operator,2,Malaysian,2290,240,21
+877,Packing,Line leader,3,Malaysian,2590,160,20
+878,Office,Clerk,5,Malaysian,2040,140,6
+879,Assembly,Senior operator,2,Malaysian,2270,160,23
+880,Office,Manager,8,Malaysian,8780,1040,0
+881,Packing,Operator,1,Foreign,1710,90,22
+882,Assembly,Operator,1,Malaysian,1940,80,23
+883,Assembly,Operator,1,Malaysian,1770,110,30
+884,Assembly,Senior operator,2,Malaysian,2000,190,33
+885,Office,Clerk,5,Malaysian,2560,180,1
+886,Assembly,Operator,1,Malaysian,2040,140,41
+887,Assembly,Operator,1,Foreign,1700,140,37
+888,Machining,Operator,1,Malaysian,1960,160,36
+889,Packing,Operator,1,Malaysian,1870,130,19
+890,Assembly,Operator,1,Malaysian,1720,150,44
+891,Assembly,Operator,1,Foreign,1750,160,23
+892,Office,Clerk,5,Malaysian,2030,240,6
+893,Maintenance,Engineer or executive,7,Malaysian,6490,580,0
+894,Packing,Operator,1,Foreign,1710,170,49
+895,Assembly,Operator,1,Malaysian,2140,100,42
+896,Assembly,Operator,1,Malaysian,1700,120,26
+897,Maintenance,Technician,4,Malaysian,2510,190,29
+898,Packing,Operator,1,Malaysian,1710,80,43
+899,Assembly,Supervisor,6,Malaysian,3350,350,11
+900,Machining,Senior operator,2,Malaysian,2110,140,30
+901,Maintenance,Engineer or executive,7,Malaysian,4140,540,0
+902,Machining,Operator,1,Foreign,1790,120,46
+903,Office,Manager,8,Malaysian,11580,670,0
+904,Office,Clerk,5,Malaysian,3600,120,2
+905,Warehouse,Operator,1,Malaysian,1700,180,30
+906,Assembly,Operator,1,Malaysian,1750,200,25
+907,Machining,Operator,1,Malaysian,1700,190,43
+908,Machining,Operator,1,Malaysian,1800,90,34
+909,Packing,Senior operator,2,Malaysian,2400,240,23
+910,Assembly,Senior operator,2,Malaysian,2330,220,17
+911,Packing,Operator,1,Foreign,1700,120,45
+912,Assembly,Operator,1,Malaysian,1740,100,33
+913,Warehouse,Operator,1,Malaysian,1700,120,20
+914,Warehouse,Operator,1,Malaysian,2150,100,24
+915,Assembly,Operator,1,Malaysian,1730,110,43
+916,Packing,Operator,1,Malaysian,1800,170,43
+917,Warehouse,Operator,1,Malaysian,1780,110,44
+918,Assembly,Operator,1,Malaysian,1830,140,14
+919,Packing,Line leader,3,Malaysian,2770,180,18
+920,Office,Clerk,5,Malaysian,2880,200,5
+921,Office,Manager,8,Malaysian,12340,840,0
+922,Warehouse,Operator,1,Malaysian,1850,140,12
+923,Assembly,Line leader,3,Malaysian,2700,190,21
+924,Maintenance,Technician,4,Malaysian,2530,280,11
+925,Maintenance,Technician,4,Malaysian,3410,230,21
+926,Assembly,Operator,1,Malaysian,1730,150,18
+927,Warehouse,Clerk,5,Malaysian,3060,100,0
+928,Packing,Operator,1,Foreign,1700,140,43
+929,Machining,Senior operator,2,Malaysian,2170,100,20
+930,Warehouse,Operator,1,Malaysian,1760,170,32
+931,Machining,Operator,1,Foreign,1710,90,33
+932,Warehouse,Senior operator,2,Malaysian,2420,110,13
+933,Packing,Operator,1,Malaysian,1870,100,31
+934,Office,Clerk,5,Malaysian,3120,230,3
+935,Assembly,Senior operator,2,Malaysian,2050,180,17
+936,Assembly,Line leader,3,Malaysian,2870,190,19
+937,Assembly,Operator,1,Malaysian,2000,170,24
+938,Assembly,Senior operator,2,Malaysian,2400,200,17
+939,Warehouse,Clerk,5,Malaysian,2000,240,6
+940,Packing,Operator,1,Malaysian,1730,140,22
+941,Office,Clerk,5,Malaysian,2370,220,3
+942,Machining,Line leader,3,Malaysian,2830,290,14
+943,Packing,Line leader,3,Malaysian,2640,220,25
+944,Assembly,Senior operator,2,Malaysian,1920,240,25
+945,Maintenance,Engineer or executive,7,Malaysian,6820,370,0
+946,Assembly,Operator,1,Malaysian,1880,170,15
+947,Warehouse,Clerk,5,Malaysian,3350,240,2
+948,Quality,Engineer or executive,7,Malaysian,4000,530,0
+949,Packing,Operator,1,Malaysian,1730,150,23
+950,Quality,Technician,4,Malaysian,3300,340,30
+951,Packing,Operator,1,Malaysian,1850,190,20
+952,Assembly,Operator,1,Malaysian,1780,130,31
+953,Maintenance,Technician,4,Malaysian,2220,160,24
+954,Assembly,Operator,1,Malaysian,1700,130,20
+955,Machining,Operator,1,Malaysian,1800,120,35
+956,Warehouse,Operator,1,Malaysian,1750,160,39
+957,Warehouse,Operator,1,Malaysian,1840,130,34
+958,Packing,Operator,1,Malaysian,1750,170,18
+959,Assembly,Operator,1,Malaysian,1710,90,41
+960,Assembly,Operator,1,Foreign,1710,90,48
+961,Assembly,Operator,1,Foreign,1770,90,25
+962,Warehouse,Clerk,5,Malaysian,2220,120,3
+963,Packing,Operator,1,Malaysian,1870,140,32
+964,Packing,Operator,1,Malaysian,2020,140,24
+965,Assembly,Operator,1,Foreign,1770,190,37
+966,Machining,Senior operator,2,Malaysian,2060,120,25
+967,Packing,Operator,1,Malaysian,1720,110,44
+968,Packing,Operator,1,Foreign,1700,90,38
+969,Assembly,Senior operator,2,Malaysian,2440,230,10
+970,Assembly,Operator,1,Malaysian,2070,150,32
+971,Maintenance,Technician,4,Malaysian,3490,340,10
+972,Warehouse,Operator,1,Malaysian,1730,110,37
+973,Assembly,Operator,1,Foreign,1730,190,29
+974,Packing,Senior operator,2,Malaysian,2220,200,14
+975,Office,Clerk,5,Malaysian,3210,240,1
+976,Office,Clerk,5,Malaysian,2100,220,6
+977,Assembly,Senior operator,2,Malaysian,2240,110,27
+978,Machining,Operator,1,Malaysian,2060,110,28
+979,Warehouse,Senior operator,2,Malaysian,2350,240,18
+980,Warehouse,Operator,1,Malaysian,1780,150,34
+981,Warehouse,Operator,1,Foreign,1710,100,37
+982,Machining,Senior operator,2,Malaysian,1970,170,19
+983,Maintenance,Technician,4,Malaysian,2360,310,15
+984,Assembly,Operator,1,Malaysian,1720,100,25
+985,Assembly,Line leader,3,Malaysian,2840,200,8
+986,Packing,Operator,1,Malaysian,1800,90,38
+987,Machining,Senior operator,2,Malaysian,2080,200,12
+988,Warehouse,Clerk,5,Malaysian,2140,150,2
+989,Office,Clerk,5,Malaysian,2040,170,5
+990,Machining,Supervisor,6,Malaysian,3600,500,3
+991,Quality,Supervisor,6,Malaysian,3960,450,12
+992,Assembly,Operator,1,Malaysian,1860,150,43
+993,Packing,Operator,1,Malaysian,1800,100,30
+994,Machining,Line leader,3,Malaysian,2330,300,10
+995,Packing,Operator,1,Malaysian,1710,100,18
+996,Machining,Line leader,3,Malaysian,2710,260,27
+997,Office,Engineer or executive,7,Malaysian,3720,480,0
+998,Quality,Technician,4,Malaysian,2230,200,9
+999,Maintenance,Supervisor,6,Malaysian,4490,390,9
+1000,Warehouse,Senior operator,2,Malaysian,1990,120,18
+1001,Assembly,Operator,1,Foreign,1700,170,47
+1002,Packing,Senior operator,2,Malaysian,2260,130,11
+1003,Warehouse,Senior operator,2,Malaysian,1950,250,11
+1004,Maintenance,Technician,4,Malaysian,2290,310,27
+1005,Machining,Senior operator,2,Malaysian,2050,120,15
+1006,Machining,Senior operator,2,Malaysian,2120,210,21
+1007,Assembly,Operator,1,Malaysian,1710,190,18
+1008,Machining,Senior operator,2,Malaysian,2270,240,29
+1009,Assembly,Line leader,3,Malaysian,2510,210,22
+1010,Packing,Operator,1,Malaysian,1850,160,40
+1011,Assembly,Operator,1,Foreign,1700,140,25
+1012,Assembly,Line leader,3,Malaysian,2240,150,18
+1013,Quality,Technician,4,Malaysian,2660,170,24
+1014,Packing,Operator,1,Malaysian,2120,190,33
+1015,Office,Clerk,5,Malaysian,2710,150,2
+1016,Assembly,Senior operator,2,Malaysian,2070,150,26
+1017,Assembly,Operator,1,Malaysian,2050,170,15
+1018,Office,Engineer or executive,7,Malaysian,5560,320,0
+1019,Machining,Senior operator,2,Malaysian,1980,130,33
+1020,Assembly,Operator,1,Malaysian,2140,120,31
+1021,Assembly,Line leader,3,Malaysian,2230,260,12
+1022,Office,Clerk,5,Malaysian,2880,150,1
+1023,Assembly,Operator,1,Malaysian,2050,140,19
+1024,Packing,Operator,1,Foreign,1710,180,31
+1025,Packing,Operator,1,Malaysian,1850,150,22
+1026,Packing,Operator,1,Malaysian,1850,180,12
+1027,Office,Clerk,5,Malaysian,3150,120,1
+1028,Assembly,Operator,1,Malaysian,1710,140,21
+1029,Assembly,Operator,1,Malaysian,1750,180,29
+1030,Machining,Operator,1,Malaysian,2050,150,31
+1031,Packing,Operator,1,Foreign,1750,110,41
+1032,Assembly,Line leader,3,Malaysian,2560,240,8
+1033,Warehouse,Senior operator,2,Malaysian,2020,170,27
+1034,Machining,Operator,1,Malaysian,1750,140,22
+1035,Machining,Operator,1,Foreign,1710,130,40
+1036,Assembly,Operator,1,Foreign,1710,90,39
+1037,Assembly,Operator,1,Malaysian,1840,110,31
+1038,Quality,Technician,4,Malaysian,2420,210,24
+1039,Assembly,Operator,1,Foreign,1760,150,28
+1040,Warehouse,Operator,1,Foreign,1720,80,34
+1041,Quality,Technician,4,Malaysian,3220,330,21
+1042,Warehouse,Operator,1,Malaysian,1830,110,22
+1043,Assembly,Operator,1,Foreign,1730,110,24
+1044,Quality,Engineer or executive,7,Malaysian,4330,570,0
+1045,Warehouse,Clerk,5,Malaysian,3420,220,1
+1046,Machining,Operator,1,Malaysian,1920,180,30
+1047,Machining,Operator,1,Foreign,1800,190,39
+1048,Machining,Operator,1,Malaysian,1710,100,27
+1049,Office,Clerk,5,Malaysian,2960,230,4
+1050,Packing,Senior operator,2,Malaysian,2090,240,18
+1051,Warehouse,Operator,1,Malaysian,1830,150,20
+1052,Assembly,Operator,1,Malaysian,1870,170,35
+1053,Machining,Supervisor,6,Malaysian,3570,490,12
+1054,Assembly,Operator,1,Foreign,1710,160,21
+1055,Office,Engineer or executive,7,Malaysian,5690,480,0
+1056,Assembly,Operator,1,Malaysian,1760,80,32
+1057,Maintenance,Engineer or executive,7,Malaysian,6200,540,0
+1058,Assembly,Operator,1,Malaysian,1720,190,22
+1059,Assembly,Operator,1,Malaysian,1710,90,23
+1060,Machining,Operator,1,Malaysian,2120,110,37
+1061,Assembly,Senior operator,2,Malaysian,2100,130,31
+1062,Warehouse,Operator,1,Malaysian,2050,130,20
+1063,Warehouse,Operator,1,Malaysian,1700,190,26
+1064,Assembly,Operator,1,Malaysian,1790,160,19
+1065,Packing,Operator,1,Malaysian,1700,150,31
+1066,Assembly,Operator,1,Malaysian,2050,80,19
+1067,Machining,Senior operator,2,Malaysian,2290,140,10
+1068,Quality,Technician,4,Malaysian,3000,350,22
+1069,Office,Engineer or executive,7,Malaysian,3930,530,0
+1070,Warehouse,Clerk,5,Malaysian,3300,160,0
+1071,Assembly,Operator,1,Foreign,1790,170,40
+1072,Office,Manager,8,Malaysian,13410,610,0
+1073,Maintenance,Technician,4,Malaysian,2390,170,17
+1074,Packing,Operator,1,Malaysian,2000,150,38
+1075,Quality,Technician,4,Malaysian,2410,300,16
+1076,Assembly,Operator,1,Malaysian,1700,170,40
+1077,Packing,Operator,1,Malaysian,2140,90,38
+1078,Machining,Operator,1,Malaysian,1880,130,22
+1079,Warehouse,Senior operator,2,Malaysian,1980,180,17
+1080,Assembly,Senior operator,2,Malaysian,2070,230,32
+1081,Packing,Operator,1,Malaysian,1780,120,15
+1082,Office,Engineer or executive,7,Malaysian,5860,520,0
+1083,Packing,Senior operator,2,Malaysian,2390,110,27
+1084,Machining,Operator,1,Foreign,1730,130,42
+1085,Warehouse,Clerk,5,Malaysian,2730,190,1
+1086,Machining,Senior operator,2,Malaysian,2180,130,13
+1087,Office,Clerk,5,Malaysian,2000,140,5
+1088,Machining,Operator,1,Malaysian,1710,140,41
+1089,Assembly,Operator,1,Malaysian,1810,140,42
+1090,Warehouse,Clerk,5,Malaysian,3270,160,1
+1091,Office,Engineer or executive,7,Malaysian,5240,420,0
+1092,Assembly,Operator,1,Malaysian,1700,140,28
+1093,Assembly,Line leader,3,Malaysian,2630,160,28
+1094,Packing,Operator,1,Foreign,1730,100,37
+1095,Machining,Supervisor,6,Malaysian,3970,490,7
+1096,Packing,Line leader,3,Malaysian,2280,180,12
+1097,Maintenance,Technician,4,Malaysian,2230,340,27
+1098,Warehouse,Operator,1,Malaysian,2040,110,32
+1099,Machining,Senior operator,2,Malaysian,1900,240,28
+1100,Assembly,Operator,1,Malaysian,1700,140,34
+1101,Assembly,Line leader,3,Malaysian,2600,270,26
+1102,Warehouse,Clerk,5,Malaysian,2280,140,5
+1103,Machining,Line leader,3,Malaysian,2540,150,24
+1104,Assembly,Operator,1,Foreign,1700,160,22
+1105,Machining,Operator,1,Malaysian,1850,110,43
+1106,Office,Clerk,5,Malaysian,2540,180,1
+1107,Packing,Operator,1,Malaysian,1940,110,31
+1108,Assembly,Operator,1,Foreign,1700,150,30
+1109,Office,Engineer or executive,7,Malaysian,5760,330,0
+1110,Office,Manager,8,Malaysian,13460,910,0
+1111,Machining,Operator,1,Malaysian,2060,110,41
+1112,Warehouse,Operator,1,Malaysian,2020,130,29
+1113,Office,Engineer or executive,7,Malaysian,7500,530,0
+1114,Office,Clerk,5,Malaysian,3040,110,0
+1115,Assembly,Senior operator,2,Malaysian,2380,180,15
+1116,Office,Engineer or executive,7,Malaysian,3820,340,0
+1117,Office,Clerk,5,Malaysian,3040,110,6
+1118,Office,Clerk,5,Malaysian,2080,170,6
+1119,Packing,Senior operator,2,Malaysian,2180,170,11
+1120,Assembly,Operator,1,Malaysian,2070,100,34
+1121,Assembly,Senior operator,2,Malaysian,2130,190,34
+1122,Assembly,Senior operator,2,Malaysian,2220,220,27
+1123,Assembly,Operator,1,Foreign,1710,100,47
+1124,Maintenance,Technician,4,Malaysian,2680,240,26
+1125,Machining,Supervisor,6,Malaysian,3630,390,10
+1126,Assembly,Senior operator,2,Malaysian,2330,140,36
+1127,Assembly,Operator,1,Foreign,1730,160,20
+1128,Packing,Operator,1,Malaysian,1700,150,27
+1129,Packing,Senior operator,2,Malaysian,1920,200,35
+1130,Warehouse,Operator,1,Malaysian,1710,90,36
+1131,Warehouse,Operator,1,Malaysian,1820,140,14
+1132,Machining,Operator,1,Malaysian,1840,100,38
+1133,Machining,Operator,1,Foreign,1790,110,24
+1134,Office,Clerk,5,Malaysian,3420,170,4
+1135,Machining,Operator,1,Malaysian,1720,140,42
+1136,Machining,Operator,1,Malaysian,2040,180,27
+1137,Machining,Operator,1,Malaysian,1840,110,39
+1138,Warehouse,Operator,1,Malaysian,1730,130,43
+1139,Assembly,Operator,1,Malaysian,1910,160,26
+1140,Warehouse,Operator,1,Malaysian,1710,170,21
+1141,Machining,Operator,1,Malaysian,1810,200,23
+1142,Machining,Operator,1,Malaysian,1700,180,17
+1143,Maintenance,Technician,4,Malaysian,2450,340,10
+1144,Office,Manager,8,Malaysian,12420,610,0
+1145,Assembly,Operator,1,Malaysian,1760,160,12
+1146,Office,Clerk,5,Malaysian,3250,220,2
+1147,Machining,Senior operator,2,Malaysian,2320,170,13
+1148,Maintenance,Technician,4,Malaysian,2370,270,24
+1149,Assembly,Line leader,3,Malaysian,2900,280,9
+1150,Maintenance,Technician,4,Malaysian,2990,260,15
+1151,Assembly,Senior operator,2,Malaysian,2350,110,23
+1152,Quality,Technician,4,Malaysian,2220,270,14
+1153,Assembly,Operator,1,Malaysian,1770,160,32
+1154,Assembly,Operator,1,Malaysian,2100,100,17
+1155,Office,Clerk,5,Malaysian,2040,170,5
+1156,Warehouse,Operator,1,Malaysian,1980,180,31
+1157,Maintenance,Technician,4,Malaysian,2740,340,17
+1158,Maintenance,Technician,4,Malaysian,3130,250,25
+1159,Quality,Engineer or executive,7,Malaysian,4930,330,0
+1160,Quality,Engineer or executive,7,Malaysian,5780,300,0
+1161,Packing,Operator,1,Foreign,1750,90,27
+1162,Maintenance,Technician,4,Malaysian,3160,320,16
+1163,Assembly,Operator,1,Malaysian,1740,130,25
+1164,Machining,Senior operator,2,Malaysian,2300,240,12
+1165,Warehouse,Operator,1,Malaysian,1800,130,42
+1166,Maintenance,Technician,4,Malaysian,2850,290,11
+1167,Assembly,Operator,1,Malaysian,1700,170,14
+1168,Assembly,Operator,1,Malaysian,1880,140,25
+1169,Assembly,Operator,1,Foreign,1720,150,20
+1170,Assembly,Operator,1,Foreign,1710,140,30
+1171,Assembly,Line leader,3,Malaysian,2400,240,11
+1172,Warehouse,Operator,1,Malaysian,2020,180,19
+1173,Packing,Operator,1,Malaysian,1770,160,14
+1174,Warehouse,Operator,1,Malaysian,1900,180,33
+1175,Assembly,Operator,1,Malaysian,1760,160,22
+1176,Assembly,Operator,1,Malaysian,1780,130,27
+1177,Packing,Operator,1,Malaysian,1870,140,39
+1178,Packing,Operator,1,Malaysian,1890,120,16
+1179,Machining,Operator,1,Foreign,1830,180,23
+1180,Packing,Operator,1,Malaysian,1860,100,28
+1181,Assembly,Operator,1,Foreign,1710,120,20
+1182,Assembly,Operator,1,Malaysian,1700,140,33
+1183,Machining,Line leader,3,Malaysian,2660,160,17
+1184,Assembly,Operator,1,Malaysian,2150,190,31
+1185,Assembly,Operator,1,Malaysian,2090,80,19
+1186,Machining,Operator,1,Malaysian,1730,120,38
+1187,Machining,Operator,1,Malaysian,1960,120,29
+1188,Warehouse,Operator,1,Malaysian,1730,80,39
+1189,Assembly,Operator,1,Malaysian,2090,170,14
+1190,Assembly,Operator,1,Malaysian,1700,160,24
+1191,Assembly,Operator,1,Foreign,1700,110,38
+1192,Assembly,Operator,1,Foreign,1760,130,28
+1193,Machining,Operator,1,Malaysian,2100,170,20
+1194,Warehouse,Clerk,5,Malaysian,2240,180,3
+1195,Assembly,Operator,1,Malaysian,1760,100,13
+1196,Machining,Line leader,3,Malaysian,2670,210,10
+1197,Packing,Operator,1,Malaysian,1770,170,42
+1198,Packing,Operator,1,Foreign,1850,90,30
+1199,Warehouse,Operator,1,Malaysian,1960,110,37
+1200,Warehouse,Operator,1,Foreign,1790,120,25

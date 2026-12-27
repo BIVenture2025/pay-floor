@@ -1,0 +1,44 @@
+/// The parts of the yearly bill.
+table 'Bill Part'
+	lineageTag: 30d81c04-5b22-5731-9682-3c6ad2a1fe93
+
+	column Part
+		dataType: string
+		lineageTag: 449b7ca3-5928-5a70-ab24-a78ae62eac1d
+		summarizeBy: none
+		sourceColumn: Part
+		sortByColumn: 'Part Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Part Order'
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 33f36133-5e8c-5926-a614-13020fc848e2
+		summarizeBy: none
+		sourceColumn: Part Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		isHidden
+		lineageTag: e4a6f4bc-5bf5-532d-bc47-2252fbf95c2f
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Bill Part' = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Pay up to the floor",1,"Floor"},{"Pay above it",2,"Gap"},{"Overtime",3,"Overtime"},{"Bonus",4,"Bonus"},{"Contributions",5,"Contributions"}},
+				    Result = #table(type table [Part = text, #"Part Order" = Int64.Type, Role = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

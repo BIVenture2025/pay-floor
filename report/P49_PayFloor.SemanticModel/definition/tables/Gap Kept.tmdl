@@ -1,0 +1,24 @@
+/// Share of the pay gap to keep, in percent. Set by a slider.
+table 'Gap Kept'
+	lineageTag: b605a215-5b5b-5491-88a5-d7a8d8423ac3
+
+	column 'Gap Kept'
+		dataType: int64
+		formatString: 0
+		lineageTag: a46e8568-1b6e-50e1-91e2-eb8d23fa77db
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Gap Kept' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 100, 10 )
+
+	annotation PBI_Id = 81f254aa21b1530faa05947a62e706c1
+

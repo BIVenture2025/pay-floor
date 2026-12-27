@@ -1,0 +1,64 @@
+/// What the employer pays on top of wages, by type of worker.
+table Rate
+	lineageTag: 9153f76e-4283-5244-805e-67d80398d868
+
+	column 'Worker Type'
+		isKey
+		dataType: string
+		lineageTag: 0c2f2d3c-b1e1-5d7e-ba03-6692c9d37efa
+		summarizeBy: none
+		sourceColumn: Worker Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column EPF
+		dataType: double
+		isHidden
+		formatString: 0.00%
+		lineageTag: 2aadf00b-72e2-502a-ad97-c9f3725fd476
+		summarizeBy: none
+		sourceColumn: EPF
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOCSO
+		dataType: double
+		isHidden
+		formatString: 0.00%
+		lineageTag: 6378ddb5-f57c-5d99-90a2-c370fa8203f5
+		summarizeBy: none
+		sourceColumn: SOCSO
+
+		annotation SummarizationSetBy = Automatic
+
+	column EIS
+		dataType: double
+		isHidden
+		formatString: 0.00%
+		lineageTag: 42e03f86-34cc-5793-9028-3cea8d8874f6
+		summarizeBy: none
+		sourceColumn: EIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HRD Levy'
+		dataType: double
+		isHidden
+		formatString: 0.00%
+		lineageTag: a1d70248-e248-50d1-b933-7d6f8be28c3f
+		summarizeBy: none
+		sourceColumn: HRD Levy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Rate = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Malaysian",0.13,0.0175,0.002,0.01},{"Foreign",0.02,0.0175,0,0}},
+				    Result = #table(type table [#"Worker Type" = text, EPF = number, SOCSO = number, EIS = number, #"HRD Levy" = number], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

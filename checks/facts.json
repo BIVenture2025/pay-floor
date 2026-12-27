@@ -1,0 +1,1846 @@
+{
+ "facts": [
+  {
+   "id": "people",
+   "dax": "[People]",
+   "value": 1200.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "payroll",
+   "dax": "[Payroll Now]",
+   "value": 51067932.77899,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "overtime now",
+   "dax": "[Overtime Now]",
+   "value": 5067578.942308,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Floor only cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 2146610.290048,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Floor only rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Floor only lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 595.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Floor only senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 160.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Keep part of the gap cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 2626021.424495,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Keep part of the gap rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 962.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Keep part of the gap lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 490.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Keep part of the gap senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 233.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Same rise for everyone up to the limit cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 4937393.767788,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Same rise for everyone up to the limit rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 964.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Same rise for everyone up to the limit lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Same rise for everyone up to the limit senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Floor",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Floor\" ) + 0",
+   "value": 1499400.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Gap",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Gap\" ) + 0",
+   "value": 337632.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Overtime",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Overtime\" ) + 0",
+   "value": 388356.317308,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Bonus",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Bonus\" ) + 0",
+   "value": 153086.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 Contributions",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Contributions\" ) + 0",
+   "value": 247547.107188,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 gap cost",
+   "dax": "CALCULATE ( [Gap Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 479411.134447,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 2027",
+   "dax": "CALCULATE ( [Cost In 2027], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 1531845.830956,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 under floor",
+   "dax": "CALCULATE ( [Under New Floor], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/50/2600 one ringgit",
+   "dax": "CALCULATE ( [Cost of One Ringgit], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 17.153897,
+   "tol": 0.0001,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Floor only cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 2146610.290048,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Floor only rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Floor only lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 595.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Floor only senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 160.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Keep part of the gap cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 2146610.290048,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Keep part of the gap rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Keep part of the gap lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 595.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Keep part of the gap senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 160.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Same rise for everyone up to the limit cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 4937393.767788,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Same rise for everyone up to the limit rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 964.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Same rise for everyone up to the limit lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Same rise for everyone up to the limit senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Floor",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Floor\" ) + 0",
+   "value": 1499400.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Gap",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Gap\" ) + 0",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Overtime",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Overtime\" ) + 0",
+   "value": 333296.826923,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Bonus",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Bonus\" ) + 0",
+   "value": 124950.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 Contributions",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Contributions\" ) + 0",
+   "value": 188963.463125,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 gap cost",
+   "dax": "CALCULATE ( [Gap Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 2027",
+   "dax": "CALCULATE ( [Cost In 2027], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 1252189.335861,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 under floor",
+   "dax": "CALCULATE ( [Under New Floor], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/0/2600 one ringgit",
+   "dax": "CALCULATE ( [Cost of One Ringgit], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 0, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 17.179754,
+   "tol": 0.0001,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Floor only cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Floor only\" )",
+   "value": 2146610.290048,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Floor only rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Floor only\" )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Floor only lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Floor only\" )",
+   "value": 595.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Floor only senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Floor only\" )",
+   "value": 160.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Keep part of the gap cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 4019708.849471,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Keep part of the gap rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 1030.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Keep part of the gap lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Keep part of the gap senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 292.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Same rise for everyone up to the limit cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 5270415.075,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Same rise for everyone up to the limit rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 1032.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Same rise for everyone up to the limit lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Same rise for everyone up to the limit senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Floor",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, 'Bill Part'[Role] = \"Floor\" ) + 0",
+   "value": 1499400.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Gap",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, 'Bill Part'[Role] = \"Gap\" ) + 0",
+   "value": 1319928.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Overtime",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, 'Bill Part'[Role] = \"Overtime\" ) + 0",
+   "value": 556816.673077,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Bonus",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, 'Bill Part'[Role] = \"Bonus\" ) + 0",
+   "value": 234944.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 Contributions",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000, 'Bill Part'[Role] = \"Contributions\" ) + 0",
+   "value": 408620.176394,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 gap cost",
+   "dax": "CALCULATE ( [Gap Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000 )",
+   "value": 1873098.559423,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 2027",
+   "dax": "CALCULATE ( [Cost In 2027], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000 )",
+   "value": 2344830.162192,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 under floor",
+   "dax": "CALCULATE ( [Under New Floor], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000 )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/100/3000 one ringgit",
+   "dax": "CALCULATE ( [Cost of One Ringgit], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 3000 )",
+   "value": 17.109221,
+   "tol": 0.0001,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Floor only cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 792127.838029,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Floor only rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 438.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Floor only lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 459.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Floor only senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 310.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Keep part of the gap cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 1181686.413293,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Keep part of the gap rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 962.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Keep part of the gap lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 348.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Keep part of the gap senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 347.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Same rise for everyone up to the limit cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 2468696.883894,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Same rise for everyone up to the limit rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 964.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Same rise for everyone up to the limit lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Same rise for everyone up to the limit senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Floor",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Floor\" ) + 0",
+   "value": 554040.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Gap",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Gap\" ) + 0",
+   "value": 273024.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Overtime",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Overtime\" ) + 0",
+   "value": 173912.798077,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Bonus",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Bonus\" ) + 0",
+   "value": 68922.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 Contributions",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Contributions\" ) + 0",
+   "value": 111787.615216,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 gap cost",
+   "dax": "CALCULATE ( [Gap Cost], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 389558.575264,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 2027",
+   "dax": "CALCULATE ( [Cost In 2027], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 689317.074421,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 under floor",
+   "dax": "CALCULATE ( [Under New Floor], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 438.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1850/50/2600 one ringgit",
+   "dax": "CALCULATE ( [Cost of One Ringgit], 'New Floor'[New Floor] = 1850, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 17.145272,
+   "tol": 0.0001,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Floor only cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Floor only\" )",
+   "value": 5923297.576683,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Floor only rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Floor only\" )",
+   "value": 835.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Floor only lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Floor only\" )",
+   "value": 840.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Floor only senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Floor only\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Keep part of the gap cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 6137807.719894,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Keep part of the gap rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 926.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Keep part of the gap lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 672.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Keep part of the gap senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 39.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Same rise for everyone up to the limit cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 9508784.711538,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Same rise for everyone up to the limit rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 927.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Same rise for everyone up to the limit lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Same rise for everyone up to the limit senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Floor",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, 'Bill Part'[Role] = \"Floor\" ) + 0",
+   "value": 4136400.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Gap",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, 'Bill Part'[Role] = \"Gap\" ) + 0",
+   "value": 153840.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Overtime",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, 'Bill Part'[Role] = \"Overtime\" ) + 0",
+   "value": 899982.519231,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Bonus",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, 'Bill Part'[Role] = \"Bonus\" ) + 0",
+   "value": 357520.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 Contributions",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500, 'Bill Part'[Role] = \"Contributions\" ) + 0",
+   "value": 590065.200663,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 gap cost",
+   "dax": "CALCULATE ( [Gap Cost], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500 )",
+   "value": 214510.143212,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 2027",
+   "dax": "CALCULATE ( [Cost In 2027], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500 )",
+   "value": 3580387.836605,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 under floor",
+   "dax": "CALCULATE ( [Under New Floor], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500 )",
+   "value": 835.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2300/70/2500 one ringgit",
+   "dax": "CALCULATE ( [Cost of One Ringgit], 'New Floor'[New Floor] = 2300, 'Gap Kept'[Gap Kept] = 70, 'Pay Limit'[Pay Limit] = 2500 )",
+   "value": 17.167732,
+   "tol": 0.0001,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Floor only cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Floor only\" )",
+   "value": 8970334.3775,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Floor only rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Floor only\" )",
+   "value": 926.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Floor only lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Floor only\" )",
+   "value": 927.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Floor only senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Floor only\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Keep part of the gap cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 8970334.3775,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Keep part of the gap rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 926.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Keep part of the gap lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 927.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Keep part of the gap senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Same rise for everyone up to the limit cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 11126885.073606,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Same rise for everyone up to the limit rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 926.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Same rise for everyone up to the limit lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 249.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Same rise for everyone up to the limit senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 150.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Floor",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, 'Bill Part'[Role] = \"Floor\" ) + 0",
+   "value": 6272280.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Gap",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, 'Bill Part'[Role] = \"Gap\" ) + 0",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Overtime",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, 'Bill Part'[Role] = \"Overtime\" ) + 0",
+   "value": 1296834.230769,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Bonus",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, 'Bill Part'[Role] = \"Bonus\" ) + 0",
+   "value": 522690.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 Contributions",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200, 'Bill Part'[Role] = \"Contributions\" ) + 0",
+   "value": 878530.146731,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 gap cost",
+   "dax": "CALCULATE ( [Gap Cost], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200 )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 2027",
+   "dax": "CALCULATE ( [Cost In 2027], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200 )",
+   "value": 5232695.053542,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 under floor",
+   "dax": "CALCULATE ( [Under New Floor], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200 )",
+   "value": 926.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2500/100/2200 one ringgit",
+   "dax": "CALCULATE ( [Cost of One Ringgit], 'New Floor'[New Floor] = 2500, 'Gap Kept'[Gap Kept] = 100, 'Pay Limit'[Pay Limit] = 2200 )",
+   "value": 17.161863,
+   "tol": 0.0001,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Floor only cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Floor only rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Floor only lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Floor only senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Floor only\" )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Keep part of the gap cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Keep part of the gap rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Keep part of the gap lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Keep part of the gap senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Same rise for everyone up to the limit cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Same rise for everyone up to the limit rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Same rise for everyone up to the limit lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Same rise for everyone up to the limit senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Floor",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Floor\" ) + 0",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Gap",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Gap\" ) + 0",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Overtime",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Overtime\" ) + 0",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Bonus",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Bonus\" ) + 0",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 Contributions",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Bill Part'[Role] = \"Contributions\" ) + 0",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 gap cost",
+   "dax": "CALCULATE ( [Gap Cost], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 2027",
+   "dax": "CALCULATE ( [Cost In 2027], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "1700/50/2600 under floor",
+   "dax": "CALCULATE ( [Under New Floor], 'New Floor'[New Floor] = 1700, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600 )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Floor only cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Floor only\" )",
+   "value": 2146610.290048,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Floor only rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Floor only\" )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Floor only lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Floor only\" )",
+   "value": 595.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Floor only senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Floor only\" )",
+   "value": 160.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Keep part of the gap cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 2716141.630163,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Keep part of the gap rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 1129.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Keep part of the gap lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 516.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Keep part of the gap senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Keep part of the gap\" )",
+   "value": 232.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Same rise for everyone up to the limit cost",
+   "dax": "CALCULATE ( [Year Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 5732638.919712,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Same rise for everyone up to the limit rises",
+   "dax": "CALCULATE ( [People With Rise], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 1130.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Same rise for everyone up to the limit lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Same rise for everyone up to the limit senior step",
+   "dax": "CALCULATE ( [Senior Step Choice], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, Choice[Choice] = \"Same rise for everyone up to the limit\" )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Floor",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, 'Bill Part'[Role] = \"Floor\" ) + 0",
+   "value": 1499400.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Gap",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, 'Bill Part'[Role] = \"Gap\" ) + 0",
+   "value": 406872.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Overtime",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, 'Bill Part'[Role] = \"Overtime\" ) + 0",
+   "value": 391609.211538,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Bonus",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, 'Bill Part'[Role] = \"Bonus\" ) + 0",
+   "value": 158856.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 Contributions",
+   "dax": "CALCULATE ( [Bill Part Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000, 'Bill Part'[Role] = \"Contributions\" ) + 0",
+   "value": 259404.418625,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 gap cost",
+   "dax": "CALCULATE ( [Gap Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000 )",
+   "value": 569531.340115,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 2027",
+   "dax": "CALCULATE ( [Cost In 2027], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000 )",
+   "value": 1584415.950929,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 under floor",
+   "dax": "CALCULATE ( [Under New Floor], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000 )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "2000/30/4000 one ringgit",
+   "dax": "CALCULATE ( [Cost of One Ringgit], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 30, 'Pay Limit'[Pay Limit] = 4000 )",
+   "value": 17.098137,
+   "tol": 0.0001,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Assembly",
+   "dax": "CALCULATE ( [Chosen Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Assembly\" )",
+   "value": 1172401.495596,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Assembly lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Assembly\" )",
+   "value": 229.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Machining",
+   "dax": "CALCULATE ( [Chosen Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Machining\" )",
+   "value": 401486.56399,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Machining lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Machining\" )",
+   "value": 67.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Maintenance",
+   "dax": "CALCULATE ( [Chosen Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Maintenance\" )",
+   "value": 21187.320053,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Maintenance lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Maintenance\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Office",
+   "dax": "CALCULATE ( [Chosen Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Office\" )",
+   "value": 35049.406947,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Office lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Office\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Packing",
+   "dax": "CALCULATE ( [Chosen Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Packing\" )",
+   "value": 640633.768101,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Packing lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Packing\" )",
+   "value": 134.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Quality",
+   "dax": "CALCULATE ( [Chosen Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Quality\" )",
+   "value": 13705.273433,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Quality lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Quality\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Warehouse",
+   "dax": "CALCULATE ( [Chosen Cost], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Warehouse\" )",
+   "value": 341557.596375,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "dept Warehouse lowest",
+   "dax": "CALCULATE ( [On Lowest Pay], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, Worker[Department] = \"Warehouse\" )",
+   "value": 60.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 1700 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 1700 )",
+   "value": 369.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 1700 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 1700 )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 1800 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 1800 )",
+   "value": 128.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 1800 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 1800 )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 1900 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 1900 )",
+   "value": 87.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 1900 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 1900 )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2000 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 2000 )",
+   "value": 104.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2000 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 2000 )",
+   "value": 584.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2100 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 2100 )",
+   "value": 86.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2100 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 2100 )",
+   "value": 128.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2200 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 2200 )",
+   "value": 61.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2200 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 2200 )",
+   "value": 87.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2300 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 2300 )",
+   "value": 56.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2300 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 2300 )",
+   "value": 70.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2400 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 2400 )",
+   "value": 35.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2400 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 2400 )",
+   "value": 55.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2500 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 2500 )",
+   "value": 36.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2500 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 2500 )",
+   "value": 38.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2600 now",
+   "dax": "CALCULATE ( [Band People Now], 'Pay Band'[From RM] = 2600 )",
+   "value": 238.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "band 2600 after",
+   "dax": "CALCULATE ( [Band People After], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Band'[From RM] = 2600 )",
+   "value": 238.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "step 1 view 1",
+   "dax": "CALCULATE ( [Pay Step Up], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Step'[Step Order] = 1, 'Ladder View'[View Order] = 1 )",
+   "value": 380.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "step 1 view 2",
+   "dax": "CALCULATE ( [Pay Step Up], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Step'[Step Order] = 1, 'Ladder View'[View Order] = 2 )",
+   "value": 160.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "step 1 view 3",
+   "dax": "CALCULATE ( [Pay Step Up], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Step'[Step Order] = 1, 'Ladder View'[View Order] = 3 )",
+   "value": 233.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "step 2 view 1",
+   "dax": "CALCULATE ( [Pay Step Up], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Step'[Step Order] = 2, 'Ladder View'[View Order] = 1 )",
+   "value": 410.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "step 2 view 2",
+   "dax": "CALCULATE ( [Pay Step Up], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Step'[Step Order] = 2, 'Ladder View'[View Order] = 2 )",
+   "value": 410.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "step 2 view 3",
+   "dax": "CALCULATE ( [Pay Step Up], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Step'[Step Order] = 2, 'Ladder View'[View Order] = 3 )",
+   "value": 342.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "step 3 view 1",
+   "dax": "CALCULATE ( [Pay Step Up], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Step'[Step Order] = 3, 'Ladder View'[View Order] = 1 )",
+   "value": 1365.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "step 3 view 2",
+   "dax": "CALCULATE ( [Pay Step Up], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Step'[Step Order] = 3, 'Ladder View'[View Order] = 2 )",
+   "value": 1365.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "step 3 view 3",
+   "dax": "CALCULATE ( [Pay Step Up], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Pay Step'[Step Order] = 3, 'Ladder View'[View Order] = 3 )",
+   "value": 1360.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "lowest view 1",
+   "dax": "CALCULATE ( [Lowest Pay By View], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Ladder View'[View Order] = 1 )",
+   "value": 101.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "lowest view 2",
+   "dax": "CALCULATE ( [Lowest Pay By View], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Ladder View'[View Order] = 2 )",
+   "value": 595.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "lowest view 3",
+   "dax": "CALCULATE ( [Lowest Pay By View], 'New Floor'[New Floor] = 2000, 'Gap Kept'[Gap Kept] = 50, 'Pay Limit'[Pay Limit] = 2600, 'Ladder View'[View Order] = 3 )",
+   "value": 490.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 1700 Floor Only At Step",
+   "dax": "CALCULATE ( [Floor Only At Step], 'Floor Step'[Floor Step] = 1700 )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 1700 Chosen At Step",
+   "dax": "CALCULATE ( [Chosen At Step], 'Floor Step'[Floor Step] = 1700 )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 1700 Same Rise At Step",
+   "dax": "CALCULATE ( [Same Rise At Step], 'Floor Step'[Floor Step] = 1700 )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 1900 Floor Only At Step",
+   "dax": "CALCULATE ( [Floor Only At Step], 'Floor Step'[Floor Step] = 1900 )",
+   "value": 1203786.63649,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 1900 Chosen At Step",
+   "dax": "CALCULATE ( [Chosen At Step], 'Floor Step'[Floor Step] = 1900 )",
+   "value": 1639743.001346,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 1900 Same Rise At Step",
+   "dax": "CALCULATE ( [Same Rise At Step], 'Floor Step'[Floor Step] = 1900 )",
+   "value": 3291595.845192,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 2000 Floor Only At Step",
+   "dax": "CALCULATE ( [Floor Only At Step], 'Floor Step'[Floor Step] = 2000 )",
+   "value": 2146610.290048,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 2000 Chosen At Step",
+   "dax": "CALCULATE ( [Chosen At Step], 'Floor Step'[Floor Step] = 2000 )",
+   "value": 2626021.424495,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 2000 Same Rise At Step",
+   "dax": "CALCULATE ( [Same Rise At Step], 'Floor Step'[Floor Step] = 2000 )",
+   "value": 4937393.767788,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 2300 Floor Only At Step",
+   "dax": "CALCULATE ( [Floor Only At Step], 'Floor Step'[Floor Step] = 2300 )",
+   "value": 5923297.576683,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 2300 Chosen At Step",
+   "dax": "CALCULATE ( [Chosen At Step], 'Floor Step'[Floor Step] = 2300 )",
+   "value": 6113819.583986,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 2300 Same Rise At Step",
+   "dax": "CALCULATE ( [Same Rise At Step], 'Floor Step'[Floor Step] = 2300 )",
+   "value": 9874787.535577,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 2500 Floor Only At Step",
+   "dax": "CALCULATE ( [Floor Only At Step], 'Floor Step'[Floor Step] = 2500 )",
+   "value": 8970334.3775,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 2500 Chosen At Step",
+   "dax": "CALCULATE ( [Chosen At Step], 'Floor Step'[Floor Step] = 2500 )",
+   "value": 8989514.658135,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "curve 2500 Same Rise At Step",
+   "dax": "CALCULATE ( [Same Rise At Step], 'Floor Step'[Floor Step] = 2500 )",
+   "value": 13166383.380769,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "gap step 20",
+   "dax": "CALCULATE ( [Gap Cost At Step], 'Gap Step'[Gap Step] = 20 )",
+   "value": 169139.820308,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "gap step 60",
+   "dax": "CALCULATE ( [Gap Cost At Step], 'Gap Step'[Gap Step] = 60 )",
+   "value": 604227.745279,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "gap step 100",
+   "dax": "CALCULATE ( [Gap Cost At Step], 'Gap Step'[Gap Step] = 100 )",
+   "value": 1382107.623553,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "share of sales",
+   "dax": "[Share of Sales]",
+   "value": 0.010504,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "share of overtime",
+   "dax": "[Share of Overtime]",
+   "value": 0.5182,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise before 10",
+   "dax": "CALCULATE ( [Rise Before], 'Pay Level'[Level] = 10 )",
+   "value": 0.005025,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise after 10",
+   "dax": "CALCULATE ( [Rise After], 'Pay Level'[Level] = 10 )",
+   "value": 0.124222,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise before 20",
+   "dax": "CALCULATE ( [Rise Before], 'Pay Level'[Level] = 20 )",
+   "value": 0.031911,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise after 20",
+   "dax": "CALCULATE ( [Rise After], 'Pay Level'[Level] = 20 )",
+   "value": 0.087225,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise before 30",
+   "dax": "CALCULATE ( [Rise Before], 'Pay Level'[Level] = 30 )",
+   "value": 0.050084,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise after 30",
+   "dax": "CALCULATE ( [Rise After], 'Pay Level'[Level] = 30 )",
+   "value": 0.048129,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise before 40",
+   "dax": "CALCULATE ( [Rise Before], 'Pay Level'[Level] = 40 )",
+   "value": 0.054908,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise after 40",
+   "dax": "CALCULATE ( [Rise After], 'Pay Level'[Level] = 40 )",
+   "value": 0.046218,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise before 50",
+   "dax": "CALCULATE ( [Rise Before], 'Pay Level'[Level] = 50 )",
+   "value": 0.058737,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise after 50",
+   "dax": "CALCULATE ( [Rise After], 'Pay Level'[Level] = 50 )",
+   "value": 0.039665,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise before 60",
+   "dax": "CALCULATE ( [Rise Before], 'Pay Level'[Level] = 60 )",
+   "value": 0.055646,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise after 60",
+   "dax": "CALCULATE ( [Rise After], 'Pay Level'[Level] = 60 )",
+   "value": 0.043442,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise before 70",
+   "dax": "CALCULATE ( [Rise Before], 'Pay Level'[Level] = 70 )",
+   "value": 0.048143,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise after 70",
+   "dax": "CALCULATE ( [Rise After], 'Pay Level'[Level] = 70 )",
+   "value": 0.035428,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise before 80",
+   "dax": "CALCULATE ( [Rise Before], 'Pay Level'[Level] = 80 )",
+   "value": 0.059448,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise after 80",
+   "dax": "CALCULATE ( [Rise After], 'Pay Level'[Level] = 80 )",
+   "value": 0.035552,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise before 90",
+   "dax": "CALCULATE ( [Rise Before], 'Pay Level'[Level] = 90 )",
+   "value": 0.061571,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "rise after 90",
+   "dax": "CALCULATE ( [Rise After], 'Pay Level'[Level] = 90 )",
+   "value": 0.030691,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "highest lifted",
+   "dax": "[Highest Level Lifted]",
+   "value": 20.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "bottom",
+   "dax": "[Rise At Bottom]",
+   "value": 0.124222,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "second",
+   "dax": "[Rise At Second]",
+   "value": 0.087225,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "middle",
+   "dax": "[Rise At Middle]",
+   "value": 0.039665,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "latest p10",
+   "dax": "CALCULATE ( [Pay At 10], 'Wage Level'[Month] = DATE ( 2026, 6, 1 ) )",
+   "value": 1700.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "latest p30",
+   "dax": "CALCULATE ( [Pay At 30], 'Wage Level'[Month] = DATE ( 2026, 6, 1 ) )",
+   "value": 2045.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "share under 1850",
+   "dax": "CALCULATE ( [Share Under New Floor], 'New Floor'[New Floor] = 1850 )",
+   "value": 0.220408,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "share under 2000",
+   "dax": "CALCULATE ( [Share Under New Floor], 'New Floor'[New Floor] = 2000 )",
+   "value": 0.281633,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "share under 2300",
+   "dax": "CALCULATE ( [Share Under New Floor], 'New Floor'[New Floor] = 2300 )",
+   "value": 0.360859,
+   "tol": 1e-06,
+   "source": "facts.py"
+  }
+ ],
+ "outcomes": {}
+}

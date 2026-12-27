@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "P49_PayFloor"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c212faf2-fc57-52f1-a636-9b8f0a797d6f"
+  }
+}

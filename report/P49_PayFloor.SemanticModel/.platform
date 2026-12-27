@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "P49_PayFloor"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1ebfba17-d74b-5103-8847-93a1200e02fb"
+  }
+}

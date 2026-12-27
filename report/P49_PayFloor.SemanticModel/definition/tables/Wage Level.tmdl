@@ -1,0 +1,59 @@
+/// Monthly pay at nine points of the pay ladder, Malaysian employees. Read from the Department of Statistics at every refresh; a saved copy is used only when the site does not answer.
+table 'Wage Level'
+	lineageTag: 59ad1f41-2c16-52a5-963d-686c6e108ff8
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: bdfde223-78b9-5f1a-b4e1-1700c941b06d
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0dc55d2e-92c3-5f10-ae5f-91a455d51e63
+		summarizeBy: none
+		sourceColumn: Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pay
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 6f23c409-c757-59dd-97bb-d40ede190d51
+		summarizeBy: none
+		sourceColumn: Pay
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		isHidden
+		lineageTag: f568fc3f-33d4-50a2-afef-71f6a1c0b2f7
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Wage Level' = m
+		mode: import
+		source =
+				let
+				    Live = try Binary.Buffer(Web.Contents("https://storage.dosm.gov.my/labour/formal_wages_percentile.csv")),
+				    Saved = Binary.Decompress(Binary.FromText("H4sIAAAAAAAC/5WWS87bMAyE9z2LC0gk9TpOgXb/L3p/lEPqZcVpWiA2jNifh6SGlH/++P3r+orh+iI9WA/RI+mR9Sh6VD1a+EaB6HuI+rtizOWKLHLFnOWigFOqdDGFcAnupqpXLYXBkXNAWO9EPB0bONYraopw0RtKhEvZwfGmBy7j1Gq7SPSK8TQX6EVwZXLiHFRYknKkKniaknH6H0M04TVt6SXjyELECTE5J0BcT6/OOLNz0Du5UgenYZ9cMY6f9LQ4naPiXGmTq84htffcqGepRJ1rzukzndN3v9erQy8G51Z+qkwhxlFPz4/OOKP7RVZ+xkF0cfV13aP7RfRB5/AMYVmoIE4EIsgig9O1d5CHQQWGSciywmOEE17ByFJwyvEAu6JVBmU1xWiOgSKuuCFDLFaVyblDxSpjgsYhTXjVOwJBJuTR4uTkUQ/NgJ5iWEk7Sa5Utk7i4VAryqZnFUUH4srjhHLlyeVHbsYJKY/T8lt65YMe586RvqvS5OoHPb3qHPRWXdo/c+q+pdcdmuZwqQgRWXUO9Vz5LS7+F8cxdo4W50MJHBqSGjjcEJwyMavRuqAMhzoIf2Ox+hTEiEHSgjdmdod678pw6KZoPaHjhdB5jHYQLILPXp6CvAvSiBRw1XnskW4tkSYoj4IojTehCWp2p2B65FAaeJnZNonREmNoy82ipx4q4xxaAndrnVx55FK+cRhqppcnV8+VWHEubsa56tIeuSNOdeeht1u0c+1WT+OwgPe67BZ9XAd9zSO3G8b26TXnEScWQ2CdbG8NvaDpZlHfWNbABl3Rg7BtxsLHGCboihnzzCc9aPN2LalbDT2SkEKTyblFiwniaRPETPUdIltPwKJyCMomOLcytnGfp7fRTLjR8uTcohkNX2ZpnENpbJvAevj0XXpuUYTykiD0xPYlGt8/NLmyJbj03nFLrz5yM78tTp0DG9c+6OlqOHfX6xY9OLFZgdXwBXyNs1v0UW9xczbFydG58PYp6RuSbmQYxoLPxO606MMwD4uW+W0QQLtFC/s3hYDu3u7Nm4dFFxjXRyG2TkSh4GyKPEH+O7gU7ZG4FOUMFcZZn1vZdgqAtH+S5GHSB5CamRttKJqtm1t8a8rDpG8FbYdJt6b4A0qPDyIGDAAA", BinaryEncoding.Base64), Compression.GZip),
+				    Raw = Csv.Document(if Live[HasError] then Saved else Live[Value], [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Long = Table.UnpivotOtherColumns(Promoted, {"date"}, "Point", "Value"),
+				    Shaped = Table.FromColumns({Long[date], List.Transform(Long[Point], each Text.AfterDelimiter(_, "p")), Long[Value]}, {"Month", "Level", "Pay"}),
+				    Typed = Table.TransformColumnTypes(Shaped, {{"Month", type date}, {"Level", Int64.Type}, {"Pay", Int64.Type}}, "en-US"),
+				    Marked = Table.AddColumn(Typed, "Source", each if Live[HasError] then "saved copy of 27 December 2026" else "read live", type text)
+				in
+				    Marked
+
+	annotation PBI_ResultType = Table
+

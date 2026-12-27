@@ -1,0 +1,61 @@
+{
+  "name": "Moon BI design system",
+  "version": "1.0.0",
+  "date": "2026-12-26",
+  "note": "The single source. Themes are generated from this file by build_theme.py and are never edited by hand. Rules in words: DESIGN_RULES.md. Hex values are our own interpretation of the named colours; reference works disagree.",
+  "default": {"palette": "ink", "status": "green_red", "decided": "2026-12-26"},
+  "core": {
+    "grid_px": 8,
+    "canvas": [1280, 720],
+    "columns": 12,
+    "fonts": {"text": "Segoe UI", "strong": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"},
+    "fonts_note": "Segoe UI is missing on some non-Windows viewers, so text boxes keep 10% spare width and one public view is checked without Windows fonts. The semibold carries its fallback list: by its name alone Power BI falls back to a serif on a Mac or phone.",
+    "line_width_px": 2,
+    "contrast": {"text": 4.5, "graphic": 3.0},
+    "footer_px": 24,
+    "nav_px": 24
+  },
+  "neutrals": {
+    "paper": {"name": "Washi paper with sumi ink", "page_plain": "#FAF7F0", "page_tint": "#F3EFE4", "surface": "#FFFDF8", "line": "#DDD6C8", "ink": "#27221F", "ink_2": "#5A544D", "ink_3": "#7D756B"},
+    "white": {"name": "White paper with sumi ink", "page_plain": "#FFFFFF", "page_tint": "#F3F4F5", "surface": "#FFFFFF", "line": "#D9DBDE", "ink": "#1E1F22", "ink_2": "#51555C", "ink_3": "#747982"}
+  },
+  "status": {
+    "green_red": {"good": "#2E7547", "watch": "#8F5B00", "bad": "#B23A34"},
+    "blue_orange": {"good": "#1F5FA8", "watch": "#6B645B", "bad": "#A84E12"}
+  },
+  "palettes": {
+    "indigo": {"label": "Indigo", "root": "ai", "neutral": "paper", "anchor": "#165E83", "anchor_deep": "#1B3A5C", "accent": "#A84E12", "soft": "#DCE8EC",
+      "data": ["#165E83", "#884119", "#18938A", "#947BCC", "#856C02", "#7D3F68"]},
+    "pine": {"label": "Pine", "root": "matsu", "neutral": "paper", "anchor": "#1F6B55", "anchor_deep": "#143F33", "accent": "#A84E12", "soft": "#DCE9E1",
+      "data": ["#1F6B55", "#B17842", "#2B90C5", "#96528D", "#7A6813", "#5B4994"]},
+    "ink": {"label": "Ink", "root": "sumi", "neutral": "white", "anchor": "#2F6DA8", "anchor_deep": "#1E1F22", "accent": "#A8480B", "soft": "#E3ECF5",
+      "data": ["#2F6DA8", "#8B3F03", "#079B8B", "#694587", "#9C851A", "#873761"]}
+  },
+  "palette_exceptions": {
+    "chroma": "The anchors #165E83 (0.090) and #1F6B55 (0.082) sit just under the 0.10 chroma floor of the palette checker on purpose: a quiet anchor is the shibui rule. They pass contrast and colour-vision separation."
+  },
+  "profiles": {
+    "board": {"label": "Board", "for": "Board and executive packs", "formality": "formal", "density": "calm", "visuals": [2, 4], "open_pct": [40, 55], "margin": 40, "gap": 24, "header_px": 64, "card_px": 112,
+      "type": {"note": 10, "axis": 10, "body": 12, "title": 12, "headline": 18, "figure": 28}, "container": "none", "radius": 0, "padding": 0, "row_padding": 6, "accents": 1},
+    "finance": {"label": "Finance", "for": "Variance, cash and management packs", "formality": "working", "density": "standard", "visuals": [4, 7], "open_pct": [22, 35], "margin": 24, "gap": 16, "header_px": 32, "card_px": 104,
+      "type": {"note": 9, "axis": 9, "body": 9, "title": 11, "headline": 14, "figure": 22}, "container": "fill", "radius": 4, "padding": 8, "row_padding": 2, "accents": 1},
+    "desk": {"label": "Desk", "for": "Trading, risk and data-platform health", "formality": "working", "density": "dense", "visuals": [6, 10], "open_pct": [10, 22], "margin": 16, "gap": 8, "header_px": 40, "card_px": 88,
+      "type": {"note": 9, "axis": 9, "body": 9, "title": 10, "headline": 14, "figure": 14}, "container": "line", "radius": 0, "padding": 8, "row_padding": 2, "accents": 1},
+    "operations": {"label": "Operations", "for": "Daily running of sites, rooms, visits, queues", "formality": "working", "density": "standard", "visuals": [4, 6], "open_pct": [22, 32], "margin": 24, "gap": 16, "header_px": 40, "card_px": 136,
+      "type": {"note": 10, "axis": 10, "body": 12, "title": 12, "headline": 16, "figure": 32}, "container": "fill", "radius": 4, "padding": 12, "row_padding": 2, "accents": 1},
+    "story": {"label": "Story", "for": "Public pieces and contests", "formality": "open", "density": "calm", "visuals": [1, 3], "open_pct": [45, 68], "margin": 48, "gap": 24, "header_px": 144, "card_px": 136,
+      "type": {"note": 10, "axis": 12, "body": 12, "title": 18, "headline": 36, "figure": 36}, "container": "none", "radius": 0, "padding": 0, "row_padding": 8, "accents": 1}
+  },
+  "choose_profile": {
+    "questions": ["Who reads it?", "How long do they look?", "What do they do next?", "On what device?"],
+    "rules": [
+      {"if": "Board, executives or lenders; minutes in a meeting; they decide or approve", "then": "board"},
+      {"if": "Finance or department managers; 10 to 30 minutes; they explain or correct a number", "then": "finance"},
+      {"if": "Trained users who open it many times a day; they compare many numbers and act on limits", "then": "desk"},
+      {"if": "Site or team leads; a glance several times a day; they send someone or fix something", "then": "operations"},
+      {"if": "The public, a contest jury or a first-time reader; one or two minutes; they remember one point", "then": "story"}
+    ],
+    "tie": "Two answers fit: take the calmer profile for the first page and name the denser one for the detail pages (page annotation ds_profile).",
+    "phone": "Phone apps take the palette and formality through templates/powerapps/pa_theme.py; they have no profile of their own."
+  }
+}

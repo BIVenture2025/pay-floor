@@ -1,0 +1,159 @@
+/// One row per person on the made-up payroll. The yearly cost columns are worked out in the model.
+table Worker
+	lineageTag: 867ead66-1b28-528b-a4ef-ff6aa377eafb
+
+	column Worker
+		isKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a76eb333-dcaf-594f-9b72-4987fea1bd54
+		summarizeBy: none
+		sourceColumn: Worker
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: bcae6138-e882-5aa3-bbb7-01eef6d28372
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Job
+		dataType: string
+		lineageTag: dfeca596-5be8-52fb-8767-3d3357beaaa6
+		summarizeBy: none
+		sourceColumn: Job
+		sortByColumn: 'Job Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 56c4d4a3-0433-55c7-b597-ce8e5da9b7eb
+		summarizeBy: none
+		sourceColumn: Job Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Worker Type'
+		dataType: string
+		lineageTag: 650fdd36-05ec-51ce-945b-cd7ffdc7cc68
+		summarizeBy: none
+		sourceColumn: Worker Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Basic Pay'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: c09c6770-4d20-5dae-bc43-21a618f0ad71
+		summarizeBy: none
+		sourceColumn: Basic Pay
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fixed Allowance'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 6f1ce696-f64a-57e3-834e-e8eabcb7e5f9
+		summarizeBy: none
+		sourceColumn: Fixed Allowance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Overtime Hours'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 154443c2-3610-5c6f-8182-0d96770cfb44
+		summarizeBy: none
+		sourceColumn: Overtime Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Extra overtime pay a year for RM1 more of monthly basic pay.
+	column 'Overtime per Ringgit' =
+			Local.Setting ( "Overtime rate" ) * 12 * DIVIDE ( Worker[Overtime Hours], Local.Setting ( "Hours a month" ) )
+		isHidden
+		formatString: 0.00
+		lineageTag: d4c7f927-ddf4-5cc9-a466-7463521ee7c4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Extra bonus a year for RM1 more of monthly basic pay.
+	column 'Bonus per Ringgit' =
+			Local.Setting ( "Bonus, months" )
+		isHidden
+		formatString: 0.00
+		lineageTag: ec1c3eab-2a95-5c5e-b534-93839841fdea
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Extra employer contributions a year for RM1 more of monthly basic pay. SOCSO and EIS also count overtime; EPF also counts bonus.
+	column 'Contributions per Ringgit' =
+			( 12 + Worker[Bonus per Ringgit] ) * RELATED ( Rate[EPF] ) + ( 12 + Worker[Overtime per Ringgit] ) * ( RELATED ( Rate[SOCSO] ) + RELATED ( Rate[EIS] ) ) + 12 * RELATED ( Rate[HRD Levy] )
+		isHidden
+		formatString: 0.00
+		lineageTag: 1625aa0c-f806-5b1d-9976-936bebf21017
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// What RM1 more of monthly basic pay costs the employer in a year.
+	column 'Year Cost per Ringgit' =
+			12 + Worker[Overtime per Ringgit] + Worker[Bonus per Ringgit] + Worker[Contributions per Ringgit]
+		isHidden
+		formatString: 0.00
+		lineageTag: 27bd0916-2f34-5184-9d5f-88608dc292c8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Overtime pay a year today.
+	column 'Overtime Now' =
+			( Worker[Basic Pay] + Worker[Fixed Allowance] ) * Worker[Overtime per Ringgit]
+		isHidden
+		formatString: #,0
+		lineageTag: 78bafe97-485f-5006-8040-a0c15c3d424b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// What the person costs the employer in a year today.
+	column 'Year Cost Now' =
+			VAR MonthPay = Worker[Basic Pay] + Worker[Fixed Allowance]
+			VAR YearBonus = Worker[Basic Pay] * Worker[Bonus per Ringgit]
+			VAR HigherPay = MonthPay > Local.Setting ( "EPF pay limit, RM" ) && Worker[Worker Type] = "Malaysian"
+			VAR EpfRate = IF ( HigherPay, Local.Setting ( "EPF above the limit" ), RELATED ( Rate[EPF] ) )
+			VAR InsuredPay = MIN ( Local.Setting ( "SOCSO and EIS pay limit, RM" ), MonthPay + DIVIDE ( Worker[Overtime Now], 12 ) )
+			RETURN
+				12 * MonthPay + Worker[Overtime Now] + YearBonus + ( 12 * MonthPay + YearBonus ) * EpfRate + 12 * InsuredPay * ( RELATED ( Rate[SOCSO] ) + RELATED ( Rate[EIS] ) ) + 12 * MonthPay * RELATED ( Rate[HRD Levy] )
+		isHidden
+		formatString: #,0
+		lineageTag: d3378d36-da37-58ee-b795-5c66c7c56e37
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Worker = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "H4sIAAAAAAAC/5Vdy44dyY3dC9A/6ANqEe9gLD0PYzAYoz2wAa9ludwuWJYMSe1x//0EGWRGVls3eXJR0EKReTNefB4e/uHzl78+f3n6j+e/v//y7W/Pn749/ffnP/Lfux++/Gn+xx/k/9/9/ue/Pz/92/uvLx/e/fb9z0+/fvnn85/e/erjx8//9/7Th+enH/7x/OXby9+e3/3X55++fH37Jj796uvX57/98ePPTz/8/fnL+2+fvzzFp19//vL88uOnp0glPFF4yvXtm/T0m/cf/vLy6eXTj0+/e/708vnLu8/2BP/fx/c/f315/+kplRCeYp9/4e2b/PTDn//8Mn/33z8+f/nrUz2Pa/PdMc+/t2/K/orf/TRf+o+Xr/Ot7TS65DE/I4Wn+dIKfkkc8xcSf016+6ZdT7TLsPBU+ts3/btDT+/t/NXz3WW+l55++/7DX91F4Xfzp6Tx9s04Hnnw+jZfz3809yc4G1T1u+d7o7eZ87PnKqY2hybvG4KMzXNzYj6t93dHy+x4QXKZw4u7fDx6vr/kObp6o6mvGaa5M7GhhzDpIZQvcjeU0vqNzF9E3nRlIfnkysuHO109Wmke3fnPd9b91XWzlUnR2aIR1zHJc+tTAo73HJ/4xfnpD++/PP/l809fn52brPeHT0Fyt1VWpa+NStX5Hv72oWPb0//+9P7jy7efn37//OEvn14+yIU/fwhf/DTlUJoLnvrp8x98CS9j1bfzdr58+vb8SeTfo1/gxUz8UfzIaUuvD1lcvxOneJyT947N4AWiJY5y9A9CXdc6w5I32TGeNzxnZN45B11ZnoK3xSn0tW0yg3p9PlOo6zCz8sjNfbXt2RR6uUN7lvh4tnWoM3k/IDLKfmD4R46WvuFbO39nH7nvaLKomoyH7n19qMkya44pXufoBJ40kR9lye6Sj4//zftP73+cup/OxyzLUvJN5O8p6OEJtE4nn4RSAfXAB4FlT2kXSl4u+RzML+2+lpcNqmtt6OK1g7btMHzRxx8xj2y9lr4yqbC2vMbHv555J3hiPM4TvEkMKD50NbsSdKzBUwbVAgj0ObbMFah7t/7n5dPzu4/P79kgzL80tsT+4PHNVVmk6mLuQ+3eWahLDxVeDnJfrSpOPmR8X2buWda1zWXK/RbAu1KqfjxbfZ4S7Wq58J63dHHixERYJ665BtHSb2kprFYgSRxk5/WR+uqR//z049zXadzPOT//8/nDT99e/vH81E9PV1bVheRItqv7yLJeLtkc5ytSsUTrMgAa+aesd5XIPIfx/dfvzVV7Ic+70T0zN67jzrqkR8C2SDrWu55Fbaj5wT27SoFtUdGWU+P0crHMQc3yuR0dkqUiT+fgdi3bY2B5UtaLgf3Tyxan2ujk6euoJ3yejT6uHLeh5u/0foIv/kQFzANEEXKVxExa5vt8xvVTxtpAlpmUgc0OOrZgBjMfTqqu8ZJU5PBo35xt/OK47EbqttL+LW+8lHUpHiLEqTHrnWAvJc93z194vPtZxf1864Ck61hXcaRrizeoYGIH+SJskEtY05o3dkCSNdW+TLnIj1TgwPZlQo92VwrzGahR9mf0izmEob8yxxEiHtQqGAO8QuqY8LXjE+86tEFvkUQcImqUtuUzidccYC8lqBsksYWAuSlBZPSSTTFcSt6uoQgeWDEjqspbG3SYzJDieEvoV5ZvWR9SeSD5hmddajOGs1H02J4j9cR4ER8EiX65KhoJixHd4BLVo5fgEiKKx5KYMWZcqtUixqPcmhjLnQdl7/TB6jleefAhqiI5YnQdUl5Vs4GnN2Wf9T21PNjkaFE/xLvQbOWbLRP98NEoqok4/pVOO/3wbFQLxPAPzDCS6+qGdblWYDAhxy9lPX58zZJvD4++nDD5Ij9AqEsvguUcSnq0szwDPkUygebfta6iLnXwJgTxJ1iN8FNYSKnlbfvENDBjW00ZNq/c8WlrzJjRO51t5/gW5AT5zpXPdUasKxPrufguUtjhoZh9E+tk1cfcELNQvf4o4STAX9OIfpyxJDfCqLHXKHvlRSBILRY+zsWzmDVgwo59LOiusnwXW4+/vyTofOamES4+PzOo5KxokaMQZXDxQtOk7i9fyFIxK60u35GN4licDT4yDuvjOxbrbOpYyNL6m2zmgUjegpleKahzJB9WA2CAmOK/CjnJ6og24oEJMubJPiIDAlRM3mWsuKEnjb3JCZ2xJzCZENTVFnFY4UROVjNqPXZpcKljInPwkzhH5Id3t4K7K1tQ9JC24IWvzKfi7W0RO6Tigy0/LDZ/p5v64nzTWvZuTdh+amyIC2wysVXoS8aKNcTmKGE1gYosY7/pZjXW33XF22MD0nXqEogyaAPxt6JOuwfIGNejLTq1w+5TWTaFnCUoUGUpxw5n8I6kBx/yfsO2bmM+WVdAcYZhnYNO6m+K7d9vOFJVD3rvoGNbTwe4E5JIN5vhKqQl/iXvBZ9dCm5kxSw1/nTygiBkuQp5Oaab2b5O5sDTDWeq8AppCCJ6QS7JMnZV00CUyyw8eXfzhF9Xccz3iDrgt/DNS9UWinzUgX6P2FU0bhjAcu34VwaaVMiaWpUrPnyfagyN5vPRG1eJBfHW0gpYDB9qEcYOB03f0BP4cfnk8hUVk5RJkSejQTgY27DhoiyGJg3FKhkE53izye4xfK3e9IwyUiBcxTEl39lk3adzAQYyBYAwQ13e9h9HmXh8dm+WRZsFInInBCJokXXdZ9LB98MVesPLmUJDcQ6n8OB0NfxAS9fDz8MJQw9lhZlI+OuONVDYNOacHy+BHwkzK1F+bEbCLhP7IivymsiMf6FKlxRLIo+dr/SjtHeQuNnyTNKdEFhJeaUSZPLVc2mWAahu3IzfenHUIWH+FDuiaDW+k/wAmGZ15bRHVG6XpIeQVzUFGANoyAm+5ynCIMasx4S/MSV8RzILxbKM06nG/ZxpbepSCIyrQK6d3cVUMSc22+v93FTSBIgMd/c9aliZ9x0Mi1WV6IK0SgPz09SI49N+6VfUpe7443P0jNYTPill0C4T9WU4Oj9hnOJJFORyLwEqOiw7OQzS/V1zdlX20LyBIAxzd6VlVnubxYCLsVp5Jw3cpjzgjFDZ4Qq+CoifXBQRII9EyFJRq2lKktOteRziVuNYVHhxsTvi0tZlIKbvB8heedYS45OvqUhIn7aHmWZw7Epr5aqWN0ug4l3h0RWU2Hg0gPEQFJEKiDKgMK/Mlb+8hisfLKnPwwMjJkvytrJThcF0hm7iKdeMAcNFStSChCWrYn2ri/ygFZgQ6VCbhzhbWc2ZzvY8L03bie6akTATUo+sDxb5dU5TcLsDuRtVfSiZZguQ0DGx0K7CnMGUPA9MHoBoOTeMkZ3JFvcj0saupobp2bJQbWlGvxxJny1XytKi+clF20/BP/v5CYP5i6JtmKLNCo0Ro7L5+acRdl6SLxWmq+gkJfsVaDKrgOQz0BNiWCi8MXXffxon96z7SHU1QKN8i29DkX66mJ4dD12r6SlCuwNJqLzjlKkDcc2hckw2bEAJ7aRnzg9yHa4ibwFF39BUU0FmS8l3RUnArmKXUkbCrFKOkNcVIy8FxTE6UpEDhLbazgonari536Mmz1lMUHdwU+KI8EC69juL5ibkpWhqIu/EUxoBKasxR3BE1LWVSZgcGgla1qjW5tjmMuJGMWhcvXovzLUUaVdxMeNcuLfWpOZLf8bLKpNdCZlOv7bx1G3h8GcaYDDzWKrhv1uhKZwrAlQZLQ8hn8FdDy8aGbhI6lqSk3NTmy2HfIWRIV7pvsA6s0LBW2l1JIqMrkhF2VgpmxwaFnBSVH6e8SwXr6kBHVYvE6cNoeePBR9Q4izoXCOUU8wr059jBJD//bSZMWFQCDtc0XVxVwWRmhk5FiDXzDpogVhzrBjMpS8HIseGBTwU0p390j8pMRhLK+ZXtX+uILRIeY7DD9urdpQzkTDj6lB4HKvMKQKVoHUJkJwSoB6laINXKWXIGo728uLeGA6AmemTgSjVEcXg5UwNqeWSCIkM98s71YeL8vUEmSaGhM94NaDpRv6o+bTjdmX+FVb0fPAyWtPAM8guKoCsrIHvfM6ISNGqjTyDVF4QOZStbXN+je55NNlWl6cua+Oit7oiTHj9ffTW4TWyMZMzWJGdLDAsazQwa5tW1IANvgtdNyGOPNUVgpmeoS9zy45I5ILUZhvwLxffOTLEHx+04t7dLHkrq98vHoS671hlLg1CSwRdeHkELPWkJQlFnhRCk7bmt/GtKb4i7hv5wfL9Msgm0apVD5ZrxIpJ5MLUK3sqqEvH06xXVRCpHVUQuRYQmmbBKT5lFSmEKDbYV7sj7UjxjED6GkLDiBykykDZ4Irsi2ytEEKeIW1xlZIysg1TuBqul0m36NsyfGSkkodnfUZrPXygrgQCn8iWgaI3E/qtOOex7pPTKqL9NQ2cG2Awa55HCssbguVobRf450YQzFhsIxefRaeaRN7jGz6lFQDwkcNhWmGH3vMpcOU/RHpez/Gr62BaOFlN5zDWtZSjXbI0zxdUCqJ51IwHs0T12WHsHRB4WYVBB5C2cUPfc/dDlXYGRHdTgFAhQ2UNRahEuauL9QvA1sMMPscRylIHlEF/VU4H+eFKLcwUF4W8fGDamNNMDYs7ZDUVCUfKy2l7BdJ6LAs0sSPmtF+JeGgSPmkjIJFihTjlgaWNBq17xvJmQIlfMYqymRIj+yUmRck7BuAR871XRog8KooAWDNumEDKfQf3swvV2gF1+SRytXm1CAlvsRO9IgMhd2bWCFAxEC2rrAQYwBFV/bO8KiHdrqfPB8S4hCsWq2PmPLDAkyk8HCyMiAsRzhna4ke3Fs1MtgW7C66ufFsVQFoCAKOvG3A3cUzQzheeSQTIOPLyEkoE0w9aJ1BigjiotJK/xIz5vLScqBJ9HzmekBAlVgQRZXQqsfkul8yUeLCPulRnmq9mwQNcaWycUYkDrkPg9UkBmIHip4vLc2WBLY7ezFy1lxTumxCtvKK6usYda/igAAgsDajKiXeJrsp2/UrydlbxtGtw9+9H0iOTMPYjJSQpcEgrGjaND4HPcLVyUErdULILqjXkM5/MDNlZUv2fl99bMIqrVNRVlpOcCwwcPAFFS65XmW01jfk0A0RX6uzIpDscb+6KuOBL4JNdGcGAXPo8II4907EFdJZz28R8pUTMxWPJX7D6NQ0Hl5Idfqmo5+GEurpGWyrStpQKqTeNnZWCFbYMsTrsmQ7mc+R0FpCsbmM0S/H85RE2RrNABYlaEVIqqHU1Q1EqjpC2o8OThhBYfaHlSgXC08a9JBOGbKwcFUgmKqA2wMXq9vXdY8pZqa5Ssb0tGiCSA1pdUEc4VdqWFjD3TVECpcF5f6l/Nx3c8H2O56/LsOgNO55fmp9tylWjcDLejYDEcDIVXazWqt8ilaWtXwf+2Q5qq2yutCsGu2TkKTxwgNQa/NYebpSHSE3votYoPQJpF+V0KD1BidZkfsmrksTvhSdV1/OSw5GtOE6WXwex7lrSWzpa3ZLDyZ7rHYGaRJs1AUH0pnq1D5ytSEGhhQJEPaWRxkIR9yhN/BJ6m8UiSorcL5SRwExSV5cKgOWUsBIfEMKEdtbaF7mY1DAmMrGtqQODk+4b0Y0Yc+FgnVJ0FRqAIlGUYxkIlRqpGgQDXdX4+HgeA6Cq5AXiQzEyQrBhuzuK7/YrEUp5VYX4kCK1L4gIpyDLaBhFVNj0w2UAJMF1l+WW4V3kupO/5czC9SgcXDUcLKyjAeDWWEqJR0e05FySokyjGRD2Z2WCqwFDSit+qQafyYXaDjnXV0WIj5NzdZNBVLgOsWgCM8qHgZnjuikpa6BL7R3aoslazK4BQPX0HRVioQrlOZRjd5LFXX7MsjuUxrdGyGdS7V1jhssnjGi+ArzteddbV4C4PR+1xzU2KKqiLJg1AthKO88RRQOYxbXofRGTy+p5mGPMRU2YMuLFSfEGer4tsVJTAh8Km6q8puzijAQmsFzkmsqNVGRUh6imCur6NY/mYwa1rna9vTtsj/JmHkh3eNn7Cr7WV8xbD9PyZfnsvEY5QBchrGBnzU4NcVQ2Nnl1QrCjSqJXc4ajQ0MLiXg9M7zHRdeWlykjZWjZCvX44mXsTqvnVHNHyGlMur/i4PJPalq2Qs3DDw/kXQFZS8CCrDI2wvpAlE1xCE/zBtjMdJP/btstXvtSkMC20BXnFUuo5S4sXpNAtQDgn3gS3q9CXg/xgLQsPHngyk8uGkJhLVIG9iVaQ1NrQKs2hbt8E3ABK0RlMWbJgwmq90q6QD4R/Lmevrp8XFXj23yQ/JrDtpniagWzx6vLgt4xv/5Q42NVuOmB0gfzD+TtWKpJ818czoV4FdVtrS1CsXAzxi8p4YMCfnkl/fpD0uSOWMkNyxS3FTGvrULXPWrokKVVg5E9xzSkNQDWKyfacILmofWztcFsp3LyX7FvPWwZkdes+TT0iKxTGwf8o3afy+UoMuad6BnihrS7e0USL3XaaVV51V6vDlo4MAa1e3GOtqmfa+8uXYLB+monkKdeJEcffopX+0cxQgIPoNT1E2tVfKzWwSXCm0nJIzQhiUBWAv2jpDeDt5IKpv7NByDozhbN64lwAqjjR9pA6EpAB4BxardBBOTlw8qdVx+odURQ+NthJq2jExofo+G3yzmQddIwBAN2aO6gDkzTNjXlR8GqADSbVs9YLVfEikMic2goHZRYJaP7Xd0MNFAH3eAO4rOnTDV1DAzSohCy5uO2Rt8mTwsRimOrLGpuQCuqEZN58A16vB60+RL3SQmwo0SbQ6cB1Yh252Sh3KLSsGMALTgC20oFiccS4LGVpMECeWIAIea4aDmZzhzhCkp6GVpEKksFhqh0AS0mtA8RS5gWM1AApyV2zYdorZendcvamT7+8ij03fOgPapG/G7gtcWOMY0kmSx5r27nVwOhylPokb071LseqgJ5UVNEmEdUmrYEd4Q4StelCVNGozx5K5KWClBAV7STVKoQ71Fdtk47w7YeaamiBMp8iZNf/ZI0fC83JyEXOYdds9zSVXueomBCnimA2Qrp6I/WckSsf2WPbzmBAC+5vhn3eqXHFpQxJBtdsTplNeZabkCMgqNdpS/Lo2Wk6qUOLYeXCV+FNWo8mAVbvkt52FM9Oma04mWXDvpj/qji9J2Mmze/+TitoQRGHEtrJcMUalZt2kqBeP9N1ZcKfZEZKQVoBaEY4FYAGgDNf/MNROjj62bWauUWPa3WALWKVD9YW79WI5LZS2ZkVUz9aqFpq15KeJTdDbXVAhXek33Llfubd3vNVhtILim2WkXQHIq7bhUNOS8KNKUQbnV4ce18un/nSsQHYqcqeyq//JIsq4ajJ0BrCSsgF/3XoIpwBRy1hsJ1Eu0OIK1B+QSzTnn9W3NTWWwrZ1VtDcbOWvRyzQYo/6+blq21K9pwM4BZgPSA9vmT3osRkdqKWm4uX9ZQnmdemJ5v8S5q2q71clMLZWoHkUfr9UY5ZdJ4YOsNRQKvRYN0cNFgGV+3fsMfrhyo0pqf1jFmw2gNOwkNfyy6QtVnFH3gjJZRNkrA5FM7yWDyy1r47WQfUyCrWIEhjaC+lmZw0RXXsOiZsAQZdSiQbteZMFQtbXa+BhNqKUefmH8jgPgL2avhcs+ubjqM5WpOY0RbxjX2TisAPstlpaiaS6E1Tu1Z2qggTFxeDZakKYy+PcJmvXZtu0qzR9RZr5sYKClXG1eOkTmM3Aw1BKjbgTLk9BB9AEhQAAi3cQ13GKNbPzjIuo/OstZTSdrmFrgwTnrA+sGrYdB8+ZqGQZqCdfHtELeONcPqgfxlVeYPWVWHFi1ue7575YWnCoQeIwSzJ10VtxOicuuxE9VjRnqnjCWDeyxIIwIVwT1WiPNRDf7+Klzlwv0llCaPdYCmwi5KBNl3sjUblobOAw3E5s1N1hPUm0eafrWVFO0Jyg8mNcClEXJKMMwwq1LqIJ+W5lx7KhCPovrMPVW0L4ccktQQHvSiNzh1nJrMkI8dBmbFsnlHerqjh7XXXs8+Ei9q7VuUnt6enT3qdlo6yAJflD8gyjN3aC0LO3eqk/uZD/4RM0Bcp1emgvVIbLrvuSHBWpMNuUPROQXV9VfwrMeFtVWjnPI9Ay7/ibt/aS/YLY+7xrP7dPBGcMmOTy/pDhOM0tT3M+/WZZtU3j55wK9jSmPHFXpB+p5qDy1ZqFvS3Uhcu0sQb0RQnF/shRCK1G6jxw3vq+1sJJ8bFERuMqj6PZmSBsZ5N2oCYBRZlVrNEIObOuAd5uOyprK8VrX6lFlJoewygeYXu5ppsRaoIw27zDKrBLZ8Eb3qg7YshcrJtt6QLsbFMMKsK3zYltX9i0Zt6QZDXFIQZm9QhDOofG1Y8/kUdg/t3uodTiclneo+nXyIm+iuN/dGr5rmNZgwdMFaICAoQrvMqvcA0rzLDegRJdaVtTxTcV00/C6Lcr53h7PHSLTk1QWliFpfUiEG4axQ694hmkQqO73Ze4csSqXE6j6WK25G1O5iucKuPON1Asg7tQ6r0w1IbQ27D3ynBFBlaPq7Pwp0/Wvxn3yTu7uHTSjDK9aiSJHr/VyI+HhzjZOC159cZLwifGW3CDW2y6mEo9O41VWHgb4MY7kZEW6bNakPhP7DclcdpOEqpEEWPuXDb2xcxDHNQrLbz1Rcj40K7fDEizYqCh+Tww4EwiyjJnYCUKR4UInJGhECfttLOvwrZMlACn5jLRMBFK4L19Ipjk4BiVpXrQbk801XbFu5atlp5YFYijHZeytKqyvrgXF9VK0pYz1NoQO/MGzBCUjYqRNEPok8aSkfKySKAYvIauSffHqto4pJvj2i5lUwGkz5KjgvVcLusk1uSGxo3bLMpN5pzhK1NoZi84OFWhpNEIxL6Uoo3sFjMtzY7k3E5HUeyjXDC5yu2p1SP0iKKMG8H7Fsq4KSjwex2qrEwzOCjku6cwnSymq2UoJYxwtvMqs0PrSpQUadonco9TsxYUoEdIEeK0BBQNdDo6yX8TkgGFJb9xwhfLE2M6Z8BZo3NlF5b8bUVVrqijJW46KVOZQxNsSklGQcaCWPSf7ALMsenSoQH3udTYs95AFERmugnzLUWF4bU5CH2lrpJ9POLrtW2VkBKjjuMm0mUcJbHLJZTACRfLR4hby+wvRHRqhNpYFF2gzTpNIxN0ZODsi0JbZmt88ZUM5wrAAeAdWHaXP4UY1oEqRuSC4BIK6xo2Tklx7SqSSdfBTXsDJ53oFLFFfVztzy3nYTUiTX8cQqD2hT1sFteZNU8b4uYWeTqbrcamYVsZRut90lXuuyADTUvPYulo7m9cMZuMSdsfvUkJg1pd3sjl6xzl/v1AlLRK1CnWLVU6F2p+FapiNbTq3jlEqm74CSxXEgOahhpE2tqdjiX+jhRg7UdE3HGH2o7tQT9YTg+JLuZc9IfE2r16kXjJ6XpUpHiyfKTitTh/MVyYK0MmdAidex+WWpX8Gwg2J85IPGDQiXvJ5lBF12gqEFbVpFnuTAvbSfqWwWJaRSluwjMtrbRJQflTv+m2ITiBDpzltEDdKTGtYgQvS29kolAuCbbVdOEw0EZ2ke1MBUdl15IRoRYI2ygzIui1MV9c2fPPJNPdJYh9RFOkgOF5eFFYpMt0K8BUEdi9FgWIPMo8NkdEY1TwMJXCsFEZ0DXA8zpMrbz/KSmUJQy9jo6AI/Fm9uSOFH67r0I7hC2qjUGo/O16RQvM2t65uvisvbJs4ZAaROJJtwQyJrSUscB4D6MkA579sAWOUpHOnUEUCciEWN+LaxeXGj3kJrlEaMGBSTZw1UL5ZdujIi7j2z2hoIx7yW77O+HhFDBWkPvxGhstRuoztWTRmXYByRoHillrmMExnXYyxJ3zyX4zrSpQhD3qTkhKoZQEF6UVPCOAO1MmAkxJruJ+7DkQre1V45qkeqcOImZfudhiLE1mp2h7tVS01lkQhrfcKnJo1bzTqCnvwMUrpoh56RkapUNWJGhj2nosXQUR7LYLkG5yNHvhLMURkc5LW3CATUiR8ZyjBa29fBT3QoJKjFDCPfSTGmYJ81ronQQjhsnOEWLZ57oY9yVQVlzPi8nq9CX4+XRhljRPaUDLTQLbt0dBSYNeDUYHL8IvwFGHUkrdrXrSsYSXVfKZNRnAt9akU+yi12W95DTVEMl3nehIwo5BqgCt1sRleNYM8UkRlgLaMy1Y8KlqqmDbsdQEVj2GXso1Y4xs/h1wG0WDR3gsOFowIMt9baSz6fAFSQUTMMgIVrCVX24EYLfpxc02fDi3MpcZBcmldhru8VdFj8lMdmsAxadEYrXvjd2l/y2jWgCar1kB43iLfaLpAaDcJhmoHVfDWsLJKjoWEN6zbN2A+muUD6CGrsfWDRq1yGcpvLTySsdiXqwvYMQILUkRy93OgCrGxv44qEK68G8BLhGP2qms0qHFnPnXFbfvhUqxZH9znz5OzElR8crzomum3LraEPQzIhq17xKoMiQsmgvKiDEoz37huoNEBqrmwBV747PqLLGIPlqhFSmmzwO1koxFmy+0ZwXXJQR0W8CSKHRtaS0zx2eCHNvtyfERAqzrB6RLAUHdFvW66gSvlqn4/LWnWKR+DSypMR5rCAeEXH9RiwlbU9njwCMRUHvQADAmJ2rcGQqzn6jcI+PnVlxeUG0ETR6hP5GowBARxEoC60mvCW32D1idqqfj4XcUTLHJ1wzlAD2Myn8q0uE/V4rsCkIlnF53yo3uG+jFoKMZ9rdzLnSUkw53MdQjqMY8HxLnxKEZnWBg8ETBd3K84YYkDM6LaA+XN4xGLxSdYrQiXpZYca5iPZx0q37YrOBzxLLaado5jDr5IUPR4ydI5Ec9Bm6HBQez7mu9J1u2Jz/C0GgnZwX84n8YIp821kCVJA2YiznN4Ub1QyRVm7lJz4m2y4jMzQcil3+RxfoBJf/fIKto5cdyFB3DF0TPKKlz7Wo5/RHEko0mnJizRQcpx17xEWr7q7os8Hoo/m1aaUczAE0W0H99F8IsOlZmkXA8znCtZOttiO5YrUMGaTXrlBfmhei+oTTVi6ei0TYQVa0SRXHiBTr6xpCUANg/bZnaMBPoK0oKHryBUguG3F1bL0BfG2jrme0GBAFIk/q3YVc6VeB6uKkvCuaQBcE2lnsuYDXtWbQSfXoSiEddALdqTLlSk+lHhIlqiCqJAwtos2n4rYvtUVdpoPJIjgvK+w0xyfARdBqpaHCcaKcC02O3m13ikCHYfFPJ9sSPkFrRDEHH631XWTLFGxX4OqKwzuOcejIbIkWrkB3XPTjnbMB+KdsuRsYqolvwNG3XHK+QCYmBxmAQHc9WNzMM/xaOGFTqAhFgMdb++3Olpr8Gk+51OPsEOVD+uh3ShmzmMXQkW2H6/D8QoMXoM9C1zZDZbG6+kyvylpwRbt1WBoxfgT5Bh2N1JquyfyCqiFLKd+9vMBDFSyZ+wWy5UjFjNHA1AD2v3R5wMD9lNpp+RigPm/gvZkWTKLItJu8nBQ6QatUOXISzVn4tSu0e8kdDjSjzjvX1sBeeGD5vBrVZ4sQiv3nHBn2+i3RZBSdzolCPhGRoLKvJglDFDe23iZ73AutgEF5eXjTilsKgdN+XwS65ddzJQcCDCh5U0jNR9x3K5Tw6s5GGjhmIeaDOsJgKzAoN7LxgDBY3KTih3XQb7uM5t+/cq405I42QrHENAdEXM9BsTFbmH3GZmPeLkv2id9+hpIILNaCHl9UwFCPdo7dI4G0pl144vmv1cpkloOtOgc2RHaBfPDols4afooyOg7FCRsTmbV2vyD16qVeV2iDY5wxkZETYyAmZZ2q+75wJ0uB3Wn6eeTV2gUuw9r5C16CqUvn4+1O32z0rqx6wc78GlyHeIlilvBD2skSitliAnZj4TlO4Pd6ARb53l3l56PoZWzyVrPdHksAx5X0Ah9BGFmjTb3yXwIEeot776885F2A2MpwnD9UgciC4ren6MJLdtecx9gKYIx98oJzljr1mFTyIBXnjbAcT6QfPFZNpHifCAjqGGLv8RLxFlJRwfKORKkszAjJ+aGtSYk24Lcsblqq475AGFAgGy6JQ+ovKjZ2S5gZ96uMYvot3oUS9AYPOYDCYNAm78QQbJ8KYc0nzWWco1m5Y02by8WmLxCLK5Y2hX4Ybe6myP7rSL7rpZ7RGsulX5xneyC5LzEOqOVBo01QD8jnU2a6TC0+nKRjkXb95qwJjndBEHFKnWaWqix+qTMRisu5+qyBPMEDZgjgbaeJ0L3+QBmkksr3XJ8D7TnWewc5RmYD4070eSRT1Zbu9VrrtMKRaxH/aTJMBnXMLqaqPk8CXVEv0dkV8TeWoZW7lStpmI3ufnlHsYsvkR8a3jt4TCLqXU0cLNOvl93SXRKLseGNKuysHfsAev/s7yCjvhjBwuJTLeDBrsFJmPPCFFWs+XpPpPzCJuzZT6AkxPJJgOBNto1nXN8RwGVa7ouAYZhTuQuPOLXf008RyZnXdYxartdwhwesW4Y6+wQHF9ZK0+Qt93apq2dz/hyXPHMS9iST/Y6dhQ8EkA9pc2Yln1JHaujTOZ/EmakkZ0HGsgEtnjACPYNjT3HI0iVaNMdIN3nOj4jYz2Lu52gUZxgjfFzyGDs4gYzmzCUWtPGdMtSHB1k6VsKYFzDiWmpviU7B9CEu50SWSm4me2xcdD/D0g3DWPm4gAA"}),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Worker", Int64.Type}, {"Department", type text}, {"Job", type text}, {"Job Order", Int64.Type}, {"Worker Type", type text}, {"Basic Pay", Int64.Type}, {"Fixed Allowance", Int64.Type}, {"Overtime Hours", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

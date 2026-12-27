@@ -1,0 +1,24 @@
+/// The points on the curve: levels of the minimum wage.
+table 'Floor Step'
+	lineageTag: 83e18414-7cbc-58d2-bb29-b46788fd100e
+
+	column 'Floor Step'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 38898533-b692-52c3-a200-bf25cd67c76b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Floor Step' = calculated
+		mode: import
+		source = GENERATESERIES ( 1700, 2500, 100 )
+
+	annotation PBI_Id = f7ee7bae1f0b5fb6bbd8ca365c26757b
+

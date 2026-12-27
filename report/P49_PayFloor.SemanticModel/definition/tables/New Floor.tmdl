@@ -1,0 +1,24 @@
+/// The new minimum wage in ringgit a month. Set by a slider.
+table 'New Floor'
+	lineageTag: ee9d1f1c-aeb6-5315-bb27-825c6811acfc
+
+	column 'New Floor'
+		dataType: int64
+		formatString: #,0
+		lineageTag: bcea8518-504f-577b-bbb9-a6c7d062f37d
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'New Floor' = calculated
+		mode: import
+		source = GENERATESERIES ( 1700, 2500, 50 )
+
+	annotation PBI_Id = ac3a21beecef5b15b194a505f8c141d3
+

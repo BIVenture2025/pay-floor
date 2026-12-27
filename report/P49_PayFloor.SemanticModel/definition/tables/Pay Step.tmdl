@@ -1,0 +1,53 @@
+/// Steps on the pay ladder: one job against the job below it.
+table 'Pay Step'
+	lineageTag: 7b28e026-5b0b-54d9-aa34-5902875f3242
+
+	column Step
+		dataType: string
+		lineageTag: 37af91b1-05da-56b5-819b-016899a6edde
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: 'Step Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Step Order'
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8ea320c1-1545-567b-beb0-da988d1d075e
+		summarizeBy: none
+		sourceColumn: Step Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Upper Job'
+		dataType: string
+		isHidden
+		lineageTag: e7a0ff67-d80e-53c9-8f80-7de2321030fa
+		summarizeBy: none
+		sourceColumn: Upper Job
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lower Job'
+		dataType: string
+		isHidden
+		lineageTag: b215a11d-3b69-5678-9a30-5d1b57b00f08
+		summarizeBy: none
+		sourceColumn: Lower Job
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pay Step' = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Senior operator over operator",1,"Senior operator","Operator"},{"Line leader over senior operator",2,"Line leader","Senior operator"},{"Supervisor over line leader",3,"Supervisor","Line leader"}},
+				    Result = #table(type table [Step = text, #"Step Order" = Int64.Type, #"Upper Job" = text, #"Lower Job" = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

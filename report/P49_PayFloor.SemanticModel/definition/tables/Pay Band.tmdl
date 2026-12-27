@@ -1,0 +1,45 @@
+/// Bands of monthly basic pay.
+table 'Pay Band'
+	lineageTag: 74228e7d-2c15-5085-950f-440d4f28b836
+
+	column 'Pay Band'
+		dataType: string
+		lineageTag: 569598e6-545f-51b7-88a0-dfa0e0897541
+		summarizeBy: none
+		sourceColumn: Pay Band
+		sortByColumn: 'From RM'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'From RM'
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b7846d41-7343-5403-a5bf-a4e7b591fe4a
+		summarizeBy: none
+		sourceColumn: From RM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'To RM'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cfdcbd2f-1b4b-5c5d-9dc2-40038176b2bd
+		summarizeBy: none
+		sourceColumn: To RM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pay Band' = m
+		mode: import
+		source =
+				let
+				    Rows = {{"1,700",1700,1800},{"1,800",1800,1900},{"1,900",1900,2000},{"2,000",2000,2100},{"2,100",2100,2200},{"2,200",2200,2300},{"2,300",2300,2400},{"2,400",2400,2500},{"2,500",2500,2600},{"2,600+",2600,100000}},
+				    Result = #table(type table [#"Pay Band" = text, #"From RM" = Int64.Type, #"To RM" = Int64.Type], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

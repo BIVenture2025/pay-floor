@@ -1,0 +1,544 @@
+/// All measures, in folders.
+table _Measures
+	lineageTag: 85f5382a-da11-5134-9f78-a2f8b6d0dcb4
+
+	/// The minimum wage today, a month.
+	measure 'Old Floor' = Local.Setting ( "Minimum wage today, RM" )
+		formatString: """RM""#,0"
+		displayFolder: Inputs
+		lineageTag: 4820ae61-7a38-5ea5-8b16-19fb9591c064
+
+	/// The new floor set by the slider, a month.
+	measure 'Floor Chosen' = SELECTEDVALUE ( 'New Floor'[New Floor], Local.Setting ( "New minimum wage, RM" ) )
+		formatString: """RM""#,0"
+		displayFolder: Inputs
+		lineageTag: 9b32a6ee-2b79-5597-86d8-c35a8e25069f
+
+	/// Share of the pay gap to keep for people above the old floor.
+	measure 'Gap Kept Chosen' = DIVIDE ( SELECTEDVALUE ( 'Gap Kept'[Gap Kept], Local.Setting ( "Pay gap kept, %" ) ), 100 )
+		formatString: 0%
+		displayFolder: Inputs
+		lineageTag: f612f773-0cd8-5910-9a79-b5c588f22e41
+
+	/// Pay at which the kept gap has faded to nothing.
+	measure 'Reach Chosen' = SELECTEDVALUE ( 'Pay Limit'[Pay Limit], Local.Setting ( "Pay limit, RM" ) )
+		formatString: """RM""#,0"
+		displayFolder: Inputs
+		lineageTag: 4182cb2b-7f8a-5e84-a511-c44d6ff136bb
+
+	/// Months of pay in a year.
+	measure 'Months a Year' = Local.Setting ( "Months a year" )
+		formatString: 0
+		displayFolder: Inputs
+		lineageTag: 644f8b2a-bd12-5110-8c71-f1afd9617f9b
+
+	/// Extra cost a year of the choice on the row, for the people in the filter.
+	measure 'Year Cost' = Local.YearCost ( SELECTEDVALUE ( Choice[Choice] ), [Floor Chosen] )
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: f87d8994-de4c-5445-8bc4-fb1d1f40c5c0
+
+	/// Extra cost a year when only people under the new floor get a rise.
+	measure 'Floor Only Cost' = Local.YearCost ( "Floor only", [Floor Chosen] )
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: 6034192d-f282-5a30-82ae-ad62da45bace
+
+	/// Extra cost a year when part of the pay gap is kept.
+	measure 'Chosen Cost' = Local.YearCost ( "Keep part of the gap", [Floor Chosen] )
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: 18f73a85-77b7-5d3e-a9eb-8af1495ca09d
+
+	/// What keeping part of the pay gap adds a year.
+	measure 'Gap Cost' = [Chosen Cost] - [Floor Only Cost]
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: 95cac1cd-60c0-57d0-8802-234d4a4e3dbe
+
+	/// Extra cost a year when everyone up to the pay limit gets the same rise.
+	measure 'Same Rise Cost' = Local.YearCost ( "Same rise for everyone up to the limit", [Floor Chosen] )
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: 25169051-aae5-5a54-b2bb-e624ee12841f
+
+	/// Cost of all people a year today: pay, allowances, overtime, bonus and the employer's contributions.
+	measure 'Payroll Now' = SUM ( Worker[Year Cost Now] )
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: 16048eab-55f9-51d9-a5e6-2c9ee247de23
+
+	/// Extra cost of the choice on the row as a share of payroll today.
+	measure 'Share of Payroll' = DIVIDE ( [Year Cost], [Payroll Now] )
+		formatString: 0.0%
+		displayFolder: Bill
+		lineageTag: 52c1d900-0a79-5053-bc19-fd086c9470d0
+
+	/// Extra cost of the floor alone as a share of payroll today.
+	measure 'Floor Only Share' = DIVIDE ( [Floor Only Cost], [Payroll Now] )
+		formatString: 0.0%
+		displayFolder: Bill
+		lineageTag: fc315bb8-f8e7-504f-8816-4acdadcce206
+
+	/// Extra cost of your choice as a share of payroll today.
+	measure 'Chosen Share' = DIVIDE ( [Chosen Cost], [Payroll Now] )
+		formatString: 0.0%
+		displayFolder: Bill
+		lineageTag: 2d6099d5-1c42-533a-b7d4-ada6d6734998
+
+	/// Basic pay a year needed to lift everyone to the new floor.
+	measure 'Pay Up To Floor' = [Months a Year] * SUMX ( Worker, Local.ChoiceRise ( "Floor only", Worker[Basic Pay], [Floor Chosen] ) )
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: d6908ca9-5553-5409-839c-e7996e641917
+
+	/// Extra basic pay a year under your choice.
+	measure 'Pay Chosen' = [Months a Year] * SUMX ( Worker, Local.ChoiceRise ( "Keep part of the gap", Worker[Basic Pay], [Floor Chosen] ) )
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: c99abfac-8b91-5faf-ba3b-50ff60ceb4d9
+
+	/// Each part of the extra cost under your choice.
+	measure 'Bill Part Cost' =
+			SWITCH (
+				SELECTEDVALUE ( 'Bill Part'[Role] ),
+				"Floor", [Pay Up To Floor],
+				"Gap", [Pay Chosen] - [Pay Up To Floor],
+				"Overtime", SUMX ( Worker, Local.ChoiceRise ( "Keep part of the gap", Worker[Basic Pay], [Floor Chosen] ) * Worker[Overtime per Ringgit] ),
+				"Bonus", SUMX ( Worker, Local.ChoiceRise ( "Keep part of the gap", Worker[Basic Pay], [Floor Chosen] ) * Worker[Bonus per Ringgit] ),
+				"Contributions", SUMX ( Worker, Local.ChoiceRise ( "Keep part of the gap", Worker[Basic Pay], [Floor Chosen] ) * Worker[Contributions per Ringgit] )
+			)
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: 7be73093-b461-5fa8-bf8b-6388d32bc45d
+
+	/// What RM1 more of monthly basic pay costs the employer in a year, on average.
+	measure 'Cost of One Ringgit' = DIVIDE ( [Chosen Cost] * [Months a Year], [Pay Chosen] )
+		formatString: """RM""0.00"
+		displayFolder: Bill
+		lineageTag: 9be82fde-6cd7-5f09-8222-e957ced0c52d
+
+	/// Your choice from June to December 2027.
+	measure 'Cost In 2027' = [Chosen Cost] * DIVIDE ( Local.Setting ( "Months in 2027" ), [Months a Year] )
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: 7cd418de-cd7a-5bfb-a03b-afbe33903f86
+
+	/// Price rise that would cover your choice, with sales unchanged.
+	measure 'Share of Sales' = DIVIDE ( [Chosen Cost], Local.Setting ( "Sales a year, RM" ) )
+		formatString: 0.00%
+		displayFolder: Bill
+		lineageTag: 5fb44d25-969b-5be5-a5bb-54bd81af0e72
+
+	/// Overtime pay a year today, before contributions.
+	measure 'Overtime Now' = SUM ( Worker[Overtime Now] )
+		formatString: """RM""#,0"
+		displayFolder: Bill
+		lineageTag: 8f6e6b15-4508-5ef0-b942-201c28712972
+
+	/// Your choice as a share of the overtime paid today.
+	measure 'Share of Overtime' = DIVIDE ( [Chosen Cost], [Overtime Now] )
+		formatString: 0%
+		displayFolder: Bill
+		lineageTag: f6e267a2-a5b1-5a91-b66a-b56245e62222
+
+	/// People on the payroll.
+	measure People = COUNTROWS ( Worker )
+		formatString: #,0
+		displayFolder: People
+		lineageTag: 46245667-db8c-55c5-a48b-d12009e31fc1
+
+	/// People whose basic pay is under the new floor.
+	measure 'Under New Floor' = COUNTROWS ( FILTER ( Worker, Worker[Basic Pay] < [Floor Chosen] ) ) + 0
+		formatString: #,0
+		displayFolder: People
+		lineageTag: 4c3561de-d6cf-52cf-aa20-8a60db75edec
+
+	/// People who get a rise under the choice on the row; your choice when there is none.
+	measure 'People With Rise' =
+			VAR ChoiceName = SELECTEDVALUE ( Choice[Choice], "Keep part of the gap" )
+			RETURN
+				COUNTROWS ( FILTER ( Worker, Local.ChoiceRise ( ChoiceName, Worker[Basic Pay], [Floor Chosen] ) > 0 ) ) + 0
+		formatString: #,0
+		displayFolder: People
+		lineageTag: 1a6d78b8-61c3-5007-b497-bec282388175
+
+	/// People paid exactly the new floor afterwards, under the choice on the row; your choice when there is none.
+	measure 'On Lowest Pay' =
+			VAR ChoiceName = SELECTEDVALUE ( Choice[Choice], "Keep part of the gap" )
+			RETURN
+				COUNTROWS ( FILTER ( Worker, Worker[Basic Pay] + Local.ChoiceRise ( ChoiceName, Worker[Basic Pay], [Floor Chosen] ) <= [Floor Chosen] ) ) + 0
+		formatString: #,0
+		displayFolder: People
+		lineageTag: 1759e59f-3b07-5e55-bfd1-84f3ca649036
+
+	/// People paid exactly the new floor when only the floor moves.
+	measure 'On Lowest Pay Floor Only' = CALCULATE ( [On Lowest Pay], Choice[Choice] = "Floor only" )
+		formatString: #,0
+		displayFolder: People
+		lineageTag: c9d712d6-4db3-5f2f-9835-0c7aa27abf41
+
+	/// People paid exactly the minimum wage today.
+	measure 'On Lowest Pay Now' = COUNTROWS ( FILTER ( Worker, Worker[Basic Pay] <= [Old Floor] ) ) + 0
+		formatString: #,0
+		displayFolder: People
+		lineageTag: ab39ffe9-c7e2-59f5-b267-5dcf5abea2e6
+
+	/// People in the pay band today.
+	measure 'Band People Now' =
+			VAR BandLow = SELECTEDVALUE ( 'Pay Band'[From RM] )
+			VAR BandHigh = SELECTEDVALUE ( 'Pay Band'[To RM] )
+			RETURN
+				COUNTROWS ( FILTER ( Worker, Worker[Basic Pay] >= BandLow && Worker[Basic Pay] < BandHigh ) ) + 0
+		formatString: #,0
+		displayFolder: People
+		lineageTag: e6fae3e3-9cee-5c36-85bf-3a4df1510680
+
+	/// People in the pay band under your choice.
+	measure 'Band People After' =
+			VAR BandLow = SELECTEDVALUE ( 'Pay Band'[From RM] )
+			VAR BandHigh = SELECTEDVALUE ( 'Pay Band'[To RM] )
+			RETURN
+				COUNTROWS ( FILTER ( Worker, VAR NewPay = Worker[Basic Pay] + Local.ChoiceRise ( "Keep part of the gap", Worker[Basic Pay], [Floor Chosen] ) RETURN NewPay >= BandLow && NewPay < BandHigh ) ) + 0
+		formatString: #,0
+		displayFolder: People
+		lineageTag: 498ce844-0007-5bfb-b8cc-cc7de4508072
+
+	/// Middle basic pay of the higher job minus that of the lower job: today, with the floor alone or under your choice.
+	measure 'Pay Step Up' = Local.StepUp ( SELECTEDVALUE ( 'Pay Step'[Upper Job] ), SELECTEDVALUE ( 'Pay Step'[Lower Job] ), SELECTEDVALUE ( 'Ladder View'[Choice Key] ) )
+		formatString: """RM""#,0"
+		displayFolder: People
+		lineageTag: 302c75b0-44e6-5d07-b28f-981d7e035472
+
+	/// What a senior operator earns above an operator today, middle basic pay.
+	measure 'Senior Step Now' = Local.StepUp ( "Senior operator", "Operator", "" )
+		formatString: """RM""#,0"
+		displayFolder: People
+		lineageTag: eba47c6a-d309-502d-87ab-b378ebcd0c11
+
+	/// What a senior operator earns above an operator under your choice.
+	measure 'Senior Step Chosen' = Local.StepUp ( "Senior operator", "Operator", "Keep part of the gap" )
+		formatString: """RM""#,0"
+		displayFolder: People
+		lineageTag: d5262570-042e-56fe-9f1f-42a26f42f4b5
+
+	/// What a senior operator earns above an operator under the choice on the row.
+	measure 'Senior Step Choice' = Local.StepUp ( "Senior operator", "Operator", SELECTEDVALUE ( Choice[Choice] ) )
+		formatString: """RM""#,0"
+		displayFolder: People
+		lineageTag: 6c707b91-2924-5e7b-aea1-76bea0a0133f
+
+	/// People on the lowest pay: today, with the floor alone and under your choice.
+	measure 'Lowest Pay By View' =
+			VAR KeyChosen = SELECTEDVALUE ( 'Ladder View'[Choice Key] )
+			VAR LowestPay = IF ( KeyChosen = "Today", [Old Floor], [Floor Chosen] )
+			RETURN
+				COUNTROWS ( FILTER ( Worker, Worker[Basic Pay] + Local.ChoiceRise ( KeyChosen, Worker[Basic Pay], [Floor Chosen] ) <= LowestPay ) ) + 0
+		formatString: #,0
+		displayFolder: People
+		lineageTag: ded6f155-3522-5c06-bd8e-9b777f56dc2d
+
+	/// Cost of the floor alone at each level of the floor.
+	measure 'Floor Only At Step' = Local.YearCost ( "Floor only", SELECTEDVALUE ( 'Floor Step'[Floor Step] ) )
+		formatString: """RM""#,0"
+		displayFolder: Curve
+		lineageTag: 0ed2e86f-2dd7-5fb9-b41b-968d947fb79e
+
+	/// Cost of your choice at each level of the floor.
+	measure 'Chosen At Step' = Local.YearCost ( "Keep part of the gap", SELECTEDVALUE ( 'Floor Step'[Floor Step] ) )
+		formatString: """RM""#,0"
+		displayFolder: Curve
+		lineageTag: 41614f2a-33ce-54f5-b5b1-a38d332118f8
+
+	/// Cost of the same rise for everyone up to the limit, at each level of the floor.
+	measure 'Same Rise At Step' = Local.YearCost ( "Same rise for everyone up to the limit", SELECTEDVALUE ( 'Floor Step'[Floor Step] ) )
+		formatString: """RM""#,0"
+		displayFolder: Curve
+		lineageTag: 88ff1625-e21c-5021-9f0b-e8b6e71c9396
+
+	/// What each kept share of the pay gap adds a year.
+	measure 'Gap Cost At Step' = SUMX ( Worker, ( Local.Rise ( Worker[Basic Pay], [Floor Chosen], SELECTEDVALUE ( 'Gap Step'[Gap Step] ) / 100 ) - Local.Rise ( Worker[Basic Pay], [Floor Chosen], 0 ) ) * Worker[Year Cost per Ringgit] )
+		formatString: """RM""#,0"
+		displayFolder: Curve
+		lineageTag: 9bbab876-ea06-5d1a-b945-5ea03440a979
+
+	/// Date of the last minimum wage rise.
+	measure 'Last Rise Date' = MAX ( 'Minimum Wage'[From Date] )
+		formatString: d mmmm yyyy
+		displayFolder: Last time
+		lineageTag: 328fc6a9-bf94-5328-a1ef-7befe5dce7e3
+
+	/// Size of the last minimum wage rise.
+	measure 'Last Rise Amount' =
+			VAR RiseDate = [Last Rise Date]
+			RETURN
+				MAX ( 'Minimum Wage'[Monthly Rate] ) - CALCULATE ( MAX ( 'Minimum Wage'[Monthly Rate] ), 'Minimum Wage'[From Date] < RiseDate )
+		formatString: """RM""#,0"
+		displayFolder: Last time
+		lineageTag: b38d1f90-17a8-5a3d-baca-133df30c1f71
+
+	/// Monthly pay at the 10% level, Malaysian employees.
+	measure 'Pay At 10' = Local.PayAt ( "Lowest level shown" )
+		formatString: """RM""#,0"
+		displayFolder: Last time
+		lineageTag: a7297e89-f0ef-5386-994f-ac7f9aab7ede
+
+	/// Monthly pay at the 20% level, Malaysian employees.
+	measure 'Pay At 20' = Local.PayAt ( "Second level shown" )
+		formatString: """RM""#,0"
+		displayFolder: Last time
+		lineageTag: 63a94cab-8d6f-50a5-9bba-a643eaa8e070
+
+	/// Monthly pay at the 30% level, Malaysian employees.
+	measure 'Pay At 30' = Local.PayAt ( "Third level shown" )
+		formatString: """RM""#,0"
+		displayFolder: Last time
+		lineageTag: 8dca2316-f0d4-5c81-8f1f-f7439a8f3aee
+
+	/// Minimum wage in force in the month.
+	measure 'Minimum Wage In Force' =
+			VAR MonthPicked = MAX ( 'Wage Level'[Month] )
+			RETURN
+				CALCULATE ( MAX ( 'Minimum Wage'[Monthly Rate] ), 'Minimum Wage'[From Date] <= MonthPicked )
+		formatString: """RM""#,0"
+		displayFolder: Last time
+		lineageTag: d2f294d4-d37f-5193-b03d-39f8f77d2170
+
+	/// Pay rise in the year before the last minimum wage rise: average of 12 months against the 12 months before.
+	measure 'Rise Before' = DIVIDE ( Local.LevelPay ( -1 ), Local.LevelPay ( -2 ) ) - 1 // allowed: years counted from the rise
+		formatString: +0%;-0%;0%
+		displayFolder: Last time
+		lineageTag: b0e9a00f-f9bd-54f7-ba64-07f994fb188d
+
+	/// Pay rise in the year after the last minimum wage rise: average of 12 months against the 12 months before.
+	measure 'Rise After' = DIVIDE ( Local.LevelPay ( 0 ), Local.LevelPay ( -1 ) ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: Last time
+		lineageTag: 1e8523ca-11af-596e-be1f-f286ac894302
+
+	/// Highest pay level that rose faster than in the year before.
+	measure 'Highest Level Lifted' = MAXX ( FILTER ( ALL ( 'Pay Level' ), [Rise After] > [Rise Before] ), 'Pay Level'[Level] )
+		formatString: 0
+		displayFolder: Last time
+		lineageTag: 55710718-9903-521a-bc62-76cb0e5ee6c0
+
+	/// Rise at the lowest pay level shown.
+	measure 'Rise At Bottom' = Local.AtLevel ( "Lowest level shown", TRUE () )
+		formatString: +0%;-0%;0%
+		displayFolder: Last time
+		lineageTag: a1b6b189-916a-59ff-8314-359bcfe56c32
+
+	/// Rise at the second pay level.
+	measure 'Rise At Second' = Local.AtLevel ( "Second level shown", TRUE () )
+		formatString: +0%;-0%;0%
+		displayFolder: Last time
+		lineageTag: a6a5633f-b4aa-5f4b-bf27-3a728cde6cbc
+
+	/// Rise at the middle of the pay ladder.
+	measure 'Rise At Middle' = Local.AtLevel ( "Middle level", TRUE () )
+		formatString: +0%;-0%;0%
+		displayFolder: Last time
+		lineageTag: 6890699f-0681-5b1b-b650-714d8d839e32
+
+	/// Newest month in the official wage table.
+	measure 'Latest Wage Month' = CALCULATE ( MAX ( 'Wage Level'[Month] ), ALL ( 'Wage Level' ) )
+		formatString: mmmm yyyy
+		displayFolder: Last time
+		lineageTag: a3df92b7-e164-5c2a-8a25-4df88ca79746
+
+	/// Share of Malaysian employees paid under the new floor in the newest month, read between two pay levels.
+	measure 'Share Under New Floor' =
+			VAR FloorPay = [Floor Chosen]
+			VAR LatestMonth = [Latest Wage Month]
+			VAR Latest = CALCULATETABLE ( SELECTCOLUMNS ( 'Wage Level', "Level", 'Wage Level'[Level], "Pay", 'Wage Level'[Pay] ), FILTER ( ALL ( 'Wage Level'[Month] ), 'Wage Level'[Month] = LatestMonth ) )
+			VAR LowerRow = TOPN ( 1, FILTER ( Latest, [Pay] < FloorPay ), [Level], DESC )
+			VAR UpperRow = TOPN ( 1, FILTER ( Latest, [Pay] >= FloorPay ), [Level], ASC )
+			VAR LowerLevel = MAXX ( LowerRow, [Level] )
+			VAR LowerPay = MAXX ( LowerRow, [Pay] )
+			RETURN
+				IF ( NOT ISEMPTY ( LowerRow ) && NOT ISEMPTY ( UpperRow ), ( LowerLevel + ( MAXX ( UpperRow, [Level] ) - LowerLevel ) * DIVIDE ( FloorPay - LowerPay, MAXX ( UpperRow, [Pay] ) - LowerPay ) ) / 100 )
+		formatString: 0%
+		displayFolder: Last time
+		lineageTag: e3d1f3a7-85a1-531f-8e02-c98b8ff2a191
+
+	/// What is made up and what is announced.
+	measure Footer = "Payroll: a made-up factory of " & FORMAT ( CALCULATE ( [People], ALL ( Worker ) ), "#,0" ) & " people. The " & Local.Ringgit ( Local.Setting ( "New minimum wage, RM" ) ) & " floor from June 2027 was announced in Budget 2027 and is not yet gazetted (27 December 2026)"
+		displayFolder: Words
+		lineageTag: 29a892c9-d8f1-522d-8ff8-69129aeccf03
+
+	/// Source, newest month and coverage of the wage table.
+	measure 'Footer Wages' = "Data: Formal Sector Wages, Department of Statistics Malaysia, CC BY 4.0, to " & FORMAT ( [Latest Wage Month], "mmmm yyyy" ) & " (" & MAX ( 'Wage Level'[Source] ) & "). Malaysian employees only; overtime is left out, bonuses are in"
+		displayFolder: Words
+		lineageTag: e03ba459-d85f-5d29-8f5f-98771b1f8bd3
+
+	/// Your choice in words.
+	measure 'Text Choice' = "Keep " & FORMAT ( [Gap Kept Chosen], "0%" ) & " of the gap, fading out at " & Local.Ringgit ( [Reach Chosen] )
+		displayFolder: Words
+		lineageTag: 3dcdb8d1-c0e7-574c-acd5-300d09b0b168
+
+	/// Headline of the Bill page; follows the sliders.
+	measure 'Headline Bill' = IF ( [Floor Chosen] <= [Old Floor], "At today's floor of " & Local.Ringgit ( [Old Floor] ) & " nothing changes. Move the first slider", "A floor of " & Local.Ringgit ( [Floor Chosen] ) & " costs " & Local.Million ( [Floor Only Cost] ) & " a year. " & IF ( [Gap Cost] < Local.Setting ( "Smallest amount named, RM" ), "Your choice adds nothing for people above it", "Keeping " & FORMAT ( [Gap Kept Chosen], "0%" ) & " of the pay gap adds " & Local.Million ( [Gap Cost] ) ) )
+		displayFolder: Headlines
+		lineageTag: 1a3da0e1-f6c0-50db-b126-e1919ab32c8b
+
+	/// Floor alone against payroll.
+	measure 'Ref Floor Only' = FORMAT ( [Floor Only Share], "0.0%" ) & " of payroll today"
+		displayFolder: Card notes
+		lineageTag: 6264fc75-e778-5f9c-ad7c-3a279628d0f3
+
+	/// Your choice in words.
+	measure 'Ref Gap' = [Text Choice]
+		displayFolder: Card notes
+		lineageTag: 9be92921-e60a-5ea2-8610-1db5ca11ba46
+
+	/// Your choice against payroll.
+	measure 'Ref Chosen' = FORMAT ( [Chosen Share], "0.0%" ) & " of payroll today"
+		displayFolder: Card notes
+		lineageTag: 1beb33ae-b875-5574-857f-d2b87e5adf99
+
+	/// Twelve months of RM1.
+	measure 'Ref One Ringgit' = "A year, against RM" & FORMAT ( [Months a Year], "0" ) & " in pay alone"
+		displayFolder: Card notes
+		lineageTag: 95f643b3-bc4d-5bd0-b65e-2f5a0ae1a414
+
+	/// Unit and choice of the bill.
+	measure 'Sub Bill' = "RM thousand a year. " & [Text Choice]
+		displayFolder: Titles
+		lineageTag: 3db5138f-613c-5206-8e7f-83e317e01f46
+
+	/// Headline of the People page; follows the sliders and the department.
+	measure 'Headline People' =
+			VAR AfterCount = [On Lowest Pay]
+			RETURN
+				FORMAT ( [On Lowest Pay Now], "#,0" ) & " people are on the lowest pay today. With the floor alone it becomes " & FORMAT ( [On Lowest Pay Floor Only], "#,0" ) & " of " & FORMAT ( [People], "#,0" ) & ", with your choice " & FORMAT ( AfterCount, "#,0" )
+		displayFolder: Headlines
+		lineageTag: 00f3a7ed-7d16-5764-b373-c54bd9f4439d
+
+	/// Share of people under the new floor.
+	measure 'Ref Under Floor' = FORMAT ( DIVIDE ( [Under New Floor], [People] ), "0%" ) & " of " & FORMAT ( [People], "#,0" ) & " people"
+		displayFolder: Card notes
+		lineageTag: 68729b7c-180d-5851-a75c-265c109a8c58
+
+	/// People above the floor who also get a rise.
+	measure 'Ref With Rise' = FORMAT ( [People With Rise] - [Under New Floor], "#,0" ) & " of them are above the new floor"
+		displayFolder: Card notes
+		lineageTag: 2cfac798-a22e-57d6-80a9-aba4b57e9e9e
+
+	/// People on the minimum wage today.
+	measure 'Ref Lowest' = FORMAT ( [On Lowest Pay Now], "#,0" ) & " today"
+		displayFolder: Card notes
+		lineageTag: a21a3e63-a351-5ee4-bb09-f0b6214976d0
+
+	/// Step from operator to senior operator today.
+	measure 'Ref Senior' = Local.Ringgit ( [Senior Step Now] ) & " today"
+		displayFolder: Card notes
+		lineageTag: 7da8affc-f549-59d3-b872-79b60e247b1f
+
+	/// What the pay band chart counts.
+	measure 'Sub Bands' = "People by monthly basic pay. " & [Text Choice]
+		displayFolder: Titles
+		lineageTag: 2242fa33-5151-549f-b8e3-4dd389eff044
+
+	/// Headline of the Last time page.
+	measure 'Headline Last' = "Last time, only pay up to the " & [Highest Level Lifted] & "% level rose faster than usual. Higher up, rises were no bigger than the year before"
+		displayFolder: Headlines
+		lineageTag: 9728c2de-3286-59b9-89b3-dc6c08b11d5d
+
+	/// Rise at the lowest level the year before.
+	measure 'Ref Bottom' = Local.YearBeforeText ( "Lowest level shown" )
+		displayFolder: Card notes
+		lineageTag: 3562ac24-0356-51e8-a16c-30f10b76cd88
+
+	/// Rise at the second level the year before.
+	measure 'Ref Second' = Local.YearBeforeText ( "Second level shown" )
+		displayFolder: Card notes
+		lineageTag: d52d943f-6799-5a11-8838-ffb4543b7ff0
+
+	/// Rise at the middle the year before.
+	measure 'Ref Middle' = Local.YearBeforeText ( "Middle level" )
+		displayFolder: Card notes
+		lineageTag: 38912de3-1b9c-52ae-91d3-fd9bc3c78f13
+
+	/// Month of the estimate.
+	measure 'Ref Share Under' = "Of Malaysian employees, " & FORMAT ( [Latest Wage Month], "mmmm yyyy" ) & ", estimate"
+		displayFolder: Card notes
+		lineageTag: 7f8972fe-ae08-5f4e-abff-df7755d73a6d
+
+	/// Periods compared.
+	measure 'Sub Last' = "12 months before and after " & FORMAT ( [Last Rise Date], "d mmmm yyyy" ) & ", when the minimum wage rose by " & Local.Ringgit ( [Last Rise Amount] )
+		displayFolder: Titles
+		lineageTag: 4162a625-ce32-52a0-a4ff-f6fdaec42523
+
+	/// Headline of the Choices page; follows the sliders.
+	measure 'Headline Choices' = IF ( [Floor Chosen] <= [Old Floor], "At today's floor of " & Local.Ringgit ( [Old Floor] ) & " nothing changes. Move the first slider", "The same rise for everyone up to " & Local.Ringgit ( [Reach Chosen] ) & " costs " & Local.Million ( [Same Rise Cost] ) & " a year. The floor alone costs " & Local.Million ( [Floor Only Cost] ) & ", your choice " & Local.Million ( [Chosen Cost] ) )
+		displayFolder: Headlines
+		lineageTag: 3b368a89-57ac-5314-8aa8-764ade3a8cd8
+
+	/// Months counted in 2027.
+	measure 'Ref 2027' = FORMAT ( Local.Setting ( "Months in 2027" ), "0" ) & " months, June to December"
+		displayFolder: Card notes
+		lineageTag: 23de2850-9992-58c0-93fe-b36029c1ee71
+
+	/// Sales behind the price rise.
+	measure 'Ref Sales' = "If sales stay at " & Local.Million ( Local.Setting ( "Sales a year, RM" ) )
+		displayFolder: Card notes
+		lineageTag: e88c1558-27f7-54cc-9c1c-3a3e5c08f87d
+
+	/// Overtime pay today.
+	measure 'Ref Overtime' = "Of the " & Local.Million ( [Overtime Now] ) & " paid in overtime today"
+		displayFolder: Card notes
+		lineageTag: 1b9289ea-9c9c-541f-9103-937d48b19247
+
+	/// Unit and pay limit of the kept gap chart.
+	measure 'Sub Gap Steps' = "RM thousand a year on top of the floor, by share of the gap kept, fading out at " & Local.Ringgit ( [Reach Chosen] )
+		displayFolder: Titles
+		lineageTag: d5da32ba-c779-5fe2-a4b4-0cc26120208a
+
+	/// Unit and choice of the curve.
+	measure 'Sub Curve' = "RM million a year, by level of the floor. " & [Text Choice]
+		displayFolder: Titles
+		lineageTag: 09ba58f6-6b9c-50e0-b254-96180874a220
+
+	/// From the design system: ink.
+	measure 'Colour Quiet' = "#1E1F22" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: e62e7d93-6513-5ec7-a9e9-83149c958e55
+
+	/// From the design system: ink_3.
+	measure 'Colour Bar' = "#747982" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: c6e44788-d248-52a7-8902-d981caf1ade9
+
+	/// From the design system: ink_2.
+	measure 'Colour Muted' = "#51555C" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: c9739a09-a5e8-5a6f-9b75-faaa7a4e6a98
+
+	/// From the design system: anchor.
+	measure 'Colour Accent' = "#2F6DA8" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: 35593038-6ddf-5607-b6cf-008cb90ba1a0
+
+	column Blank
+		dataType: string
+		isHidden
+		lineageTag: d259c403-5fd1-5b71-a331-7a5cab704eda
+		summarizeBy: none
+		sourceColumn: Blank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Result = #table(type table [Blank = text], {})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,43 @@
+/// Three ways to answer a new minimum wage.
+table Choice
+	lineageTag: b06a9de1-5a98-5a7c-bc19-7dd1c045994e
+
+	column Choice
+		isKey
+		dataType: string
+		lineageTag: 4881e45f-4140-50e0-8647-b68f313f9050
+		summarizeBy: none
+		sourceColumn: Choice
+		sortByColumn: 'Choice Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Choice Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 23674853-3bde-5c48-a2b9-37f482db0e9d
+		summarizeBy: none
+		sourceColumn: Choice Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Who gets a rise'
+		dataType: string
+		lineageTag: 07f705b2-a853-5d23-89d3-70d74b06d9e1
+		summarizeBy: none
+		sourceColumn: Who gets a rise
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Choice = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Floor only",1,"People under the new floor"},{"Keep part of the gap",2,"Also people just above it, less and less"},{"Same rise for everyone up to the limit",3,"Everyone up to the pay limit, in full"}},
+				    Result = #table(type table [Choice = text, #"Choice Order" = Int64.Type, #"Who gets a rise" = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,51 @@
+/// What the figures assume. Written from the settings file.
+table Assumption
+	lineageTag: b497f7e3-3d1d-5af9-8b46-5ef69296174b
+
+	column Order
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 66a14ef6-22a2-5425-9c0d-d8ae0e43540d
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assumption
+		dataType: string
+		lineageTag: 4170ef02-f663-577e-a370-c200febd6961
+		summarizeBy: none
+		sourceColumn: Assumption
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Used
+		dataType: string
+		lineageTag: c101d9d8-c307-5677-b486-4ff4826ac459
+		summarizeBy: none
+		sourceColumn: Used
+
+		annotation SummarizationSetBy = Automatic
+
+	column Basis
+		dataType: string
+		lineageTag: 74dcd2f7-fce3-5e06-ac01-018bc29e22d9
+		summarizeBy: none
+		sourceColumn: Basis
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Assumption = m
+		mode: import
+		source =
+				let
+				    Rows = {{1,"Payroll","1,200 made-up people","Invented factory, not a real company"},{2,"New floor","RM2,000 from June 2027","Announced 9 October 2026, not yet gazetted"},{3,"Who is covered","Sales of RM50 million or more","Smaller firms are exempt for now"},{4,"EPF, employer","13%, 12% above RM5,000; foreign 2%","EPF rates, 2026"},{5,"SOCSO, EIS, HRD","1.75%, 0.2%, 1%; foreign SOCSO only","PERKESO, HRD Corp"},{6,"Overtime","1.5 times, pay / 26 / 8","Employment Act 1955, normal day"},{7,"Bonus and sales","1 month, RM250 million","Examples"},{8,"Left out","RM2,500 semi-skilled pay, tax, hiring","Not defined yet, or not known"}},
+				    Result = #table(type table [Order = Int64.Type, Assumption = text, Used = text, Basis = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,90 @@
+/// One value from the settings table. @param settingName the name as stored.
+function 'Local.Setting' =
+		( settingName : STRING ) =>
+			LOOKUPVALUE ( Setting[Value], Setting[Setting], settingName )
+	lineageTag: c8058ca3-2452-58e3-8d68-c9071bdeed33
+
+/// Rise of one person's monthly basic pay: up to the new floor, or the share of the gap that is kept, whichever is more. The kept share fades to nothing at the pay limit. @param basicPay monthly basic pay now. @param floorPay the new floor. @param keptShare share of the gap to keep, 0 to 1.
+function 'Local.Rise' =
+		( basicPay : DOUBLE, floorPay : DOUBLE, keptShare : DOUBLE ) =>
+			VAR OldFloor = [Old Floor]
+			VAR UpTo = [Reach Chosen]
+			VAR FadeShare = MAX ( 0, MIN ( 1, DIVIDE ( UpTo - basicPay, UpTo - OldFloor ) ) )
+			VAR GapRise = keptShare * ( floorPay - OldFloor ) * FadeShare
+			RETURN
+				ROUND ( MAX ( 0, MAX ( floorPay - basicPay, GapRise ) ), 0 )
+	lineageTag: f8768665-3d58-5622-9370-a38333abed1a
+
+/// Rise of one person's monthly basic pay under one of the three choices. @param choiceName the choice as stored. @param basicPay monthly basic pay now. @param floorPay the new floor.
+function 'Local.ChoiceRise' =
+		( choiceName : STRING, basicPay : DOUBLE, floorPay : DOUBLE ) =>
+			SWITCH (
+				choiceName,
+				"Floor only", Local.Rise ( basicPay, floorPay, 0 ),
+				"Keep part of the gap", Local.Rise ( basicPay, floorPay, [Gap Kept Chosen] ),
+				"Same rise for everyone up to the limit", MAX ( Local.Rise ( basicPay, floorPay, 0 ), IF ( basicPay <= [Reach Chosen], floorPay - [Old Floor], 0 ) )
+			)
+	lineageTag: 837d3a71-9765-5355-91c5-6f1d2b7d2403
+
+/// Extra cost a year of one choice at one floor, for the people in the filter. @param choiceName the choice as stored. @param floorPay the new floor.
+function 'Local.YearCost' =
+		( choiceName : STRING, floorPay : DOUBLE ) =>
+			SUMX ( Worker, Local.ChoiceRise ( choiceName, Worker[Basic Pay], floorPay ) * Worker[Year Cost per Ringgit] )
+	lineageTag: 3a089b27-4f8c-54a4-ad24-87fce0b36f4a
+
+/// Middle basic pay of one job after a choice; an empty choice gives today's pay. @param jobName the job as stored. @param choiceName the choice as stored, or empty text.
+function 'Local.MiddlePay' =
+		( jobName : STRING, choiceName : STRING ) =>
+			CALCULATE ( MEDIANX ( Worker, Worker[Basic Pay] + Local.ChoiceRise ( choiceName, Worker[Basic Pay], [Floor Chosen] ) ), Worker[Job] = jobName )
+	lineageTag: 92a55579-5261-5127-b18e-739c9e78375e
+
+/// Average pay over 12 months, counted from the last minimum wage rise. @param yearsBack 0 for the year after the rise, -1 and -2 for the years before it.
+function 'Local.LevelPay' =
+		( yearsBack : INT64 ) =>
+			VAR RiseDate = [Last Rise Date]
+			VAR FirstMonth = EDATE ( RiseDate, [Months a Year] * yearsBack )
+			VAR NextStart = EDATE ( RiseDate, [Months a Year] * ( yearsBack + 1 ) )
+			RETURN
+				CALCULATE ( AVERAGE ( 'Wage Level'[Pay] ), 'Wage Level'[Month] >= FirstMonth, 'Wage Level'[Month] < NextStart )
+	lineageTag: 3cb2fa42-e4ae-5030-8ff4-31d91d2b2c8d
+
+/// Pay rise at one pay level. @param levelName the level as stored in the settings. @param isAfter TRUE for the year after the minimum wage rise.
+function 'Local.AtLevel' =
+		( levelName : STRING, isAfter : BOOLEAN ) =>
+			VAR LevelNumber = Local.Setting ( levelName )
+			RETURN
+				CALCULATE ( IF ( isAfter, [Rise After], [Rise Before] ), ALL ( 'Pay Level' ), 'Pay Level'[Level] = LevelNumber )
+	lineageTag: 9adc41d3-caea-588b-8356-68566b0a6991
+
+/// Monthly pay at one pay level. @param levelName the level as stored in the settings.
+function 'Local.PayAt' =
+		( levelName : STRING ) =>
+			VAR LevelNumber = Local.Setting ( levelName )
+			RETURN
+				CALCULATE ( AVERAGE ( 'Wage Level'[Pay] ), 'Pay Level'[Level] = LevelNumber )
+	lineageTag: 8dad851b-bf2c-5808-85af-89737a2ad997
+
+/// Middle basic pay of one job minus that of the job below it. @param upperJob the higher job. @param lowerJob the lower job. @param choiceName the choice as stored, or empty text for today.
+function 'Local.StepUp' =
+		( upperJob : STRING, lowerJob : STRING, choiceName : STRING ) =>
+			Local.MiddlePay ( upperJob, choiceName ) - Local.MiddlePay ( lowerJob, choiceName )
+	lineageTag: 7ccebf73-a09b-51c0-a6ca-38a0b9c46c8f
+
+/// Rise the year before, in words. @param levelName the level as stored in the settings.
+function 'Local.YearBeforeText' =
+		( levelName : STRING ) =>
+			FORMAT ( Local.AtLevel ( levelName, FALSE () ), "+0%;-0%;0%" ) & " the year before"
+	lineageTag: 3e357660-40a9-5c5f-b2ee-ddcd62dcafc0
+
+/// An amount in millions of ringgit, as text. @param amountRm the amount in ringgit.
+function 'Local.Million' =
+		( amountRm : DOUBLE ) =>
+			"RM" & FORMAT ( amountRm / 1000000, IF ( amountRm >= 100000000, "#,0", "#,0.0" ) ) & "M"
+	lineageTag: 3b5a4f99-5e99-5333-bbe6-94d89bad8167
+
+/// An amount in ringgit, as text. @param amountRm the amount in ringgit.
+function 'Local.Ringgit' =
+		( amountRm : DOUBLE ) =>
+			"RM" & FORMAT ( amountRm, "#,0" )
+	lineageTag: 7f653829-f7dd-501a-8b3c-701f83de52ac
+

@@ -1,0 +1,44 @@
+/// Today, the floor alone, or your choice.
+table 'Ladder View'
+	lineageTag: d1839d29-e9c4-5ca9-9d8c-5d6889891650
+
+	column View
+		dataType: string
+		lineageTag: 544bbb15-757c-56a2-b127-b21e5b82cad2
+		summarizeBy: none
+		sourceColumn: View
+		sortByColumn: 'View Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'View Order'
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54ad9205-99f5-5644-975e-e9dc89b98efb
+		summarizeBy: none
+		sourceColumn: View Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Choice Key'
+		dataType: string
+		isHidden
+		lineageTag: b2eeeecf-99e7-528b-a44e-e18692653634
+		summarizeBy: none
+		sourceColumn: Choice Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ladder View' = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Today",1,"Today"},{"Floor only",2,"Floor only"},{"Your choice",3,"Keep part of the gap"}},
+				    Result = #table(type table [View = text, #"View Order" = Int64.Type, #"Choice Key" = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

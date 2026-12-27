@@ -1,0 +1,33 @@
+/// Default choices and rules the report reads. Written from the settings file.
+table Setting
+	lineageTag: 05197d79-c738-5b2d-9eea-47a221d9d8e9
+
+	column Setting
+		isKey
+		dataType: string
+		lineageTag: 61ce0bba-b001-57ee-93ae-7409b4b28e55
+		summarizeBy: none
+		sourceColumn: Setting
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1ded6df3-9359-5833-9784-d268e5420a82
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Setting = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Minimum wage today, RM",1700},{"New minimum wage, RM",2000},{"Pay gap kept, %",50},{"Pay limit, RM",2600},{"Bonus, months",1},{"Sales a year, RM",250000000},{"Hours a month",208},{"Overtime rate",1.5},{"Months in 2027",7},{"Months a year",12},{"Smallest amount named, RM",50000},{"Lowest level shown",10},{"Second level shown",20},{"Third level shown",30},{"Middle level",50},{"EPF pay limit, RM",5000},{"EPF above the limit",0.12},{"SOCSO and EIS pay limit, RM",6000}},
+				    Result = #table(type table [Setting = text, Value = number], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

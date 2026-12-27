@@ -1,0 +1,24 @@
+/// Shares of the pay gap on the chart, in percent.
+table 'Gap Step'
+	lineageTag: 265cfb94-a537-501a-9148-e8c98be2f5d9
+
+	column 'Gap Step'
+		dataType: int64
+		formatString: 0
+		lineageTag: 18bb7625-a93c-5ef7-a23c-90b8ff45148b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Gap Step' = calculated
+		mode: import
+		source = GENERATESERIES ( 20, 100, 20 )
+
+	annotation PBI_Id = 655924cc225e57df92ee51b8f8b6faa7
+

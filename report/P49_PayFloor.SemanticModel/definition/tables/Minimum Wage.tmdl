@@ -1,0 +1,35 @@
+/// Minimum wage orders that fall inside the wage data.
+table 'Minimum Wage'
+	lineageTag: 2a9d1197-c5df-5f76-8a5a-41adc0103e8b
+
+	column 'From Date'
+		isKey
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 3f6a1ba8-e881-5c94-8bb7-bbe0d81ae8b3
+		summarizeBy: none
+		sourceColumn: From Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly Rate'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: da4590ee-6938-5b77-9e03-8704d785a125
+		summarizeBy: none
+		sourceColumn: Monthly Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Minimum Wage' = m
+		mode: import
+		source =
+				let
+				    Rows = {{#date(2022, 5, 1),1500},{#date(2025, 2, 1),1700}},
+				    Result = #table(type table [#"From Date" = date, #"Monthly Rate" = Int64.Type], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+
